@@ -59,7 +59,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   if (m === 'GET' && p === '/api/health') {
     const d = loadDeployments();
     const bi = await grpc.getBlockInfo();
-    const out: any = { ok: true, network: 'concordium-testnet', block_height: Number(bi.blockHeight), deployed: !!d, contract: d?.contract ?? null, contract_url: d ? contractUrl(d.contract.index, d.contract.subindex) : null, registry: '12802,0', x402_quote_route: QUOTE_ROUTE };
+    const out: any = { ok: true, uptime_s: Math.round(process.uptime()), state_store: process.env.DATABASE_URL ? 'postgres' : 'file', network: 'concordium-testnet', block_height: Number(bi.blockHeight), deployed: !!d, contract: d?.contract ?? null, contract_url: d ? contractUrl(d.contract.index, d.contract.subindex) : null, registry: '12802,0', x402_quote_route: QUOTE_ROUTE };
     if (d) {
       out.agents = d.agents;
       const sponsor = roleAddress('sponsor');
