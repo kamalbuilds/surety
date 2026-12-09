@@ -59,7 +59,7 @@ function buildServer(): McpServer {
 
   s.registerTool('surety_quote', {
     title: 'Quote a counterparty-brief job',
-    description: 'Ask the Surety seller agent to quote a job: a counterparty brief on a registered CIS-8004 agent. Without payment_signature it returns the x402 payment requirement (a 0.01 CCD sponsored transfer). Pay it with an x402 Concordium client, then call again with the same arguments plus payment_signature to receive the escrow terms.',
+    description: 'Ask the Surety seller agent to quote a job: a counterparty brief on a registered CIS-8004 agent. Without payment_signature it returns the x402 payment requirement (0.1 EUDemo, a Protocol-Level Token, sponsored transfer). Pay it with an x402 Concordium client, then call again with the same arguments plus payment_signature to receive the escrow terms.',
     inputSchema: {
       subject_agent_id: z.number().int().min(0).describe('CIS-8004 agent id the brief must describe'),
       price_micro_ccd: z.string().regex(/^[1-9]\d{0,15}$/).describe('Escrow amount in microCCD'),

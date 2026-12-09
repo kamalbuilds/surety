@@ -9,8 +9,10 @@ import * as sdk from '@concordium/web-sdk';
 import { GRPC, roleKey, roleAddress, type Role } from './env.ts';
 
 export const NETWORK = CONCORDIUM_TESTNET_CAIP2;
-/** Fee for a priced quote, paid over x402 exact (sponsored CCD transfer buyer to seller). 0.01 CCD. */
-export const QUOTE_FEE_MICRO_CCD = '10000';
+/** The quote fee is paid in EUDemo, a Protocol-Level Token (euro test stablecoin, 6 decimals) on Concordium testnet. Escrow itself stays in CCD. */
+export const QUOTE_ASSET = 'EUDemo';
+/** 0.1 EUDemo in atomic units, paid over x402 exact (sponsored PLT transfer buyer to seller). */
+export const QUOTE_FEE = '100000';
 export const QUOTE_ROUTE = 'POST /api/seller/quote';
 
 /** In-process x402 facilitator: verifies the buyer-signed V1 transfer, the sponsor account adds its signature and pays the fee. */
@@ -34,7 +36,7 @@ export async function buildSellerPaywall() {
   const server = new x402ResourceServer(buildFacilitator()).register(NETWORK, new ServerScheme());
   const http = new x402HTTPResourceServer(server, {
     [QUOTE_ROUTE]: {
-      accepts: { scheme: 'exact', network: NETWORK, payTo: seller, price: { amount: QUOTE_FEE_MICRO_CCD, asset: 'CCD' }, maxTimeoutSeconds: 120 },
+      accepts: { scheme: 'exact', network: NETWORK, payTo: seller, price: { amount: QUOTE_FEE, asset: QUOTE_ASSET }, maxTimeoutSeconds: 120 },
       description: 'Surety counterparty-brief quote: spec acceptance and escrow terms from the seller agent',
       mimeType: 'application/json',
     },
@@ -51,8 +53,8 @@ export function buildBuyerClient(role: Role) {
     { accountAddress: sdk.AccountAddress.fromBase58(addr), signer: sdk.buildBasicAccountSigner(roleKey(role)) },
     { grpcUrl: `${GRPC.host}:${GRPC.port}`, useTls: true },
   );
-  // Native CCD is not a default asset: allow it explicitly, capped at five quote fees per payment.
-  const client = new x402Client().register('ccd:*', scheme).setSpendControls({ allowedAssets: [{ network: NETWORK, asset: 'CCD', maxAmountPerPayment: String(BigInt(QUOTE_FEE_MICRO_CCD) * 5n) }] });
+  // The PLT is not a default asset: allow it explicitly, capped at five quote fees per payment.
+  const client = new x402Client().register('ccd:*', scheme).setSpendControls({ allowedAssets: [{ network: NETWORK, asset: QUOTE_ASSET, maxAmountPerPayment: String(BigInt(QUOTE_FEE) * 5n) }] });
   return new x402HTTPClient(client);
 }
 

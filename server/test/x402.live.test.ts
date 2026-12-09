@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { buildSellerPaywall, buildBuyerClient, NETWORK, QUOTE_FEE_MICRO_CCD } from '../src/x402.ts';
+import { buildSellerPaywall, buildBuyerClient, NETWORK, QUOTE_ASSET, QUOTE_FEE } from '../src/x402.ts';
 import { roleAddress } from '../src/env.ts';
 import { liveTest } from './live.ts';
 
@@ -10,7 +10,7 @@ const mkCtx = (header?: string) => {
 };
 const decode = (h: string) => JSON.parse(Buffer.from(h, 'base64').toString('utf8'));
 
-liveTest('quote route answers 402 with sponsored exact CCD requirements; a payment to the wrong payee or amount is refused', async () => {
+liveTest('quote route answers 402 with sponsored exact EUDemo PLT requirements; a payment to the wrong payee or amount is refused', async () => {
   const pw = await buildSellerPaywall();
   const unpaid: any = await pw.processHTTPRequest(mkCtx());
   assert.equal(unpaid.type, 'payment-error');
@@ -19,8 +19,8 @@ liveTest('quote route answers 402 with sponsored exact CCD requirements; a payme
   const a = required.accepts[0];
   assert.equal(a.scheme, 'exact');
   assert.equal(a.network, NETWORK);
-  assert.equal(a.asset, 'CCD');
-  assert.equal(a.amount, QUOTE_FEE_MICRO_CCD);
+  assert.equal(a.asset, QUOTE_ASSET);
+  assert.equal(a.amount, QUOTE_FEE);
   assert.equal(a.payTo, roleAddress('seller'));
   assert.equal(a.extra.feePayer, roleAddress('sponsor'));
 

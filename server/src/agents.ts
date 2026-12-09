@@ -6,7 +6,7 @@ import { verifyBrief, reportHash, type Report, type Observed } from './verify.ts
 import { hashOf, hexToBytes } from './canon.ts';
 import { getJob, listJobs, waitForJob, getConfig, getReputation, type Job } from './escrow.ts';
 import { quotes, briefs, jobs, type JobMeta, type TimelineEntry, type Quote } from './store.ts';
-import { buildBuyerClient, fetchWithPayment, QUOTE_FEE_MICRO_CCD } from './x402.ts';
+import { buildBuyerClient, fetchWithPayment, QUOTE_ASSET, QUOTE_FEE } from './x402.ts';
 import * as sdk from '@concordium/web-sdk';
 
 /** Public origin, shown in terms and links. */
@@ -43,7 +43,7 @@ export async function sellerCard() {
   return {
     agent_id: agentId, account: roleAddress('seller'), registry: '12802,0', registry_entry: reg, registry_block_height: Number(block.blockHeight),
     product: 'counterparty brief on a Concordium testnet agent (registry entry, owner account balance and age)',
-    quote_endpoint: `${BASE()}/api/seller/quote`, quote_fee_micro_ccd: QUOTE_FEE_MICRO_CCD, settlement: 'x402 exact, sponsored (fee paid by the sponsor account)',
+    quote_endpoint: `${BASE()}/api/seller/quote`, quote_fee: { asset: QUOTE_ASSET, amount: QUOTE_FEE }, settlement: 'x402 exact in the EUDemo Protocol-Level Token, sponsored (network fee paid by the sponsor account)',
     escrow: { contract: d.contract, arbiter: cfg.arbiter, contest_window_ms: cfg.contest_window_ms },
   };
 }
@@ -116,7 +116,7 @@ export function metaFor(jobId: number, q: Quote, scenario: string | null = null)
   return {
     job_id: jobId, scenario, spec: q.spec, spec_hash: q.spec_hash, brief: null, brief_hash: null, report: null, evidence_hash: null, ruling: null, ruling_hash: null,
     quote_payment: { tx: q.payment_tx, url: q.payment_url },
-    timeline: q.payment_tx ? [{ step: 'quote_paid_x402', actor: 'buyer', tx: q.payment_tx, url: q.payment_url, block: null, at: q.created_at, detail: { fee_micro_ccd: QUOTE_FEE_MICRO_CCD } }] : [],
+    timeline: q.payment_tx ? [{ step: 'quote_paid_x402', actor: 'buyer', tx: q.payment_tx, url: q.payment_url, block: null, at: q.created_at, detail: { asset: QUOTE_ASSET, amount: QUOTE_FEE } }] : [],
   };
 }
 
