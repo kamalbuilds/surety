@@ -5,7 +5,7 @@ services:
     plan: free
     region: oregon
     branch: main
-    buildCommand: cd web && npm ci --include=dev && npm run build && cd ../server && npm ci
+    buildCommand: cd web && npm ci --include=dev && npx vite build && cd ../server && npm ci
     startCommand: cd server && node --experimental-strip-types src/index.ts
     healthCheckPath: /api/health
     envVars:
