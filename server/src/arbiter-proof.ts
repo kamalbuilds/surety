@@ -5,7 +5,7 @@ import { grpc, txUrl } from './chain.ts';
 import { getJob } from './escrow.ts';
 import { jobs } from './store.ts';
 import { hashOf } from './canon.ts';
-import { HttpError } from './guard.ts';
+import { HttpError, Limiter } from './guard.ts';
 import { arbiterDecide, type Ruling } from './agents.ts';
 
 /**
@@ -16,6 +16,8 @@ import { arbiterDecide, type Ruling } from './agents.ts';
  */
 const { VerificationRequestV1, VerifiablePresentationV1, VerificationAuditRecordV1, IdentityProviderDID } = sdk;
 
+/** Re-verification runs zero knowledge verification and node reads: a per-address budget keeps the public endpoint cheap. */
+export const proofReadLimiter = new Limiter(30, 3_600_000);
 export const PROOF_SCHEME = 'concordium-verify-and-access-v1';
 const PENDING_TTL_MS = 15 * 60_000;
 export const WC_CHAIN_ID = 'ccd:4221332d34e1694168c2a0c0b3fd0f27';

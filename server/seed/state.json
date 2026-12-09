@@ -263,6 +263,72 @@
    "payment_url": "https://ccdexplorer.io/testnet/transaction/bc9304bf23423e273b189723036dfca1534a05102da6944b133f7f258897a8b7",
    "payer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
    "job_id": 23
+  },
+  "b8a1de93991d4cfcb7efea42b3d1b5840c8b5d0c882f56508a91ecbbbcf755eb": {
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892312,
+    "price": "1000000"
+   },
+   "spec_hash": "b8a1de93991d4cfcb7efea42b3d1b5840c8b5d0c882f56508a91ecbbbcf755eb",
+   "deliver_by": "2026-12-09T19:41:46.618Z",
+   "created_at": "2026-12-09T19:21:46.618Z",
+   "payment_tx": "c537ea21011ad264f5e7edf9dd7e7a0a7a9eaff514ae9d331bf19cfbd07fdf6b",
+   "payment_url": "https://ccdexplorer.io/testnet/transaction/c537ea21011ad264f5e7edf9dd7e7a0a7a9eaff514ae9d331bf19cfbd07fdf6b",
+   "payer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
+   "job_id": 22
+  },
+  "6bdaac7d8b58ec4cb61339fa2a04c4446548f07a07e090595f40f075a55c4d9a": {
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892970,
+    "price": "1000000"
+   },
+   "spec_hash": "6bdaac7d8b58ec4cb61339fa2a04c4446548f07a07e090595f40f075a55c4d9a",
+   "deliver_by": "2026-12-09T20:03:46.045Z",
+   "created_at": "2026-12-09T19:43:46.045Z",
+   "payment_tx": "5811822c59976f4cd428de104f6bd3211a1487ad5505044a874439b5bb2eb259",
+   "payment_url": "https://ccdexplorer.io/testnet/transaction/5811822c59976f4cd428de104f6bd3211a1487ad5505044a874439b5bb2eb259",
+   "payer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
+   "job_id": 25
+  },
+  "67a154494e9e77e0311dc6bbac4c88a5f6e15296049eb8267820d880b7ca7348": {
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51893314,
+    "price": "1000000"
+   },
+   "spec_hash": "67a154494e9e77e0311dc6bbac4c88a5f6e15296049eb8267820d880b7ca7348",
+   "deliver_by": "2026-12-09T20:15:12.573Z",
+   "created_at": "2026-12-09T19:55:12.573Z",
+   "payment_tx": "b80b125ef7f4a80f87b7ee9e589225dff53d8b714c760a863a9b6f461ccfed9f",
+   "payment_url": "https://ccdexplorer.io/testnet/transaction/b80b125ef7f4a80f87b7ee9e589225dff53d8b714c760a863a9b6f461ccfed9f",
+   "payer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
+   "job_id": 28
   }
  },
  "briefs": {
@@ -589,6 +655,87 @@
     "age_months": 1
    },
    "generated_at": "2026-12-09T19:35:50.566Z"
+  },
+  "59fa3df2b5f67c8f21cdd8e673a0adc8f9420661526cdd50c5809ac80cce4c43": {
+   "subject_agent_id": 1566,
+   "block": {
+    "height": 51892324,
+    "hash": "395092d1b94625324493d793b26da8f84079891d2aa3d0e969137f6d342be0f1",
+    "time": "2026-12-09T19:21:56.361Z"
+   },
+   "registry": "12802,0",
+   "agent": {
+    "token_id": "1e06000000000000",
+    "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+    "wallet": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+    "agent_uri": "https://gist.githubusercontent.com/AjKadri/bd4b959b1fffcecf9d780e2dc9d7698f/raw/1e9d661c9967f20fbc18b53f992936277f411be7/agent-card.json",
+    "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+    "status": "Active",
+    "has_external_reference": true
+   },
+   "account": {
+    "address": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+    "balance_micro_ccd": "19846136010",
+    "balance_ccd": "19846.13601",
+    "nonce": 8,
+    "credential_created_at": "202611",
+    "age_months": 1
+   },
+   "generated_at": "2026-12-09T19:22:00.879Z"
+  },
+  "615e7f64cdb8b5a6f80594f30649291a986c73def279646d459cb2385aabf0e0": {
+   "subject_agent_id": 1565,
+   "block": {
+    "height": 51887970,
+    "hash": "75c6b42daac26cfcdcea50d7b4372349fa1fb631d75790b6069a2c5b088b7e3e",
+    "time": "2026-12-09T16:56:48.361Z"
+   },
+   "registry": "12802,0",
+   "agent": {
+    "token_id": "1d06000000000000",
+    "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "wallet": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "agent_uri": "https://agentcards.site/4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk/b8a6eb6461614e87.json",
+    "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+    "status": "Active",
+    "has_external_reference": true
+   },
+   "account": {
+    "address": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "balance_micro_ccd": "19891163695",
+    "balance_ccd": "19891.163695",
+    "nonce": 20,
+    "credential_created_at": "202611",
+    "age_months": 1
+   },
+   "generated_at": "2026-12-09T19:44:01.890Z"
+  },
+  "1f1391b89f62c1d7cdbbb28d3f4ec76e584ed9a3970bfaac900bae391f81ef42": {
+   "subject_agent_id": 1566,
+   "block": {
+    "height": 51893327,
+    "hash": "f140ef7a29e6328cbc9e06f173003ee2b7e09a948a4089068db883f93e98a082",
+    "time": "2026-12-09T19:55:22.361Z"
+   },
+   "registry": "12802,0",
+   "agent": {
+    "token_id": "1e06000000000000",
+    "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+    "wallet": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+    "agent_uri": "https://gist.githubusercontent.com/AjKadri/bd4b959b1fffcecf9d780e2dc9d7698f/raw/1e9d661c9967f20fbc18b53f992936277f411be7/agent-card.json",
+    "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+    "status": "Active",
+    "has_external_reference": true
+   },
+   "account": {
+    "address": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+    "balance_micro_ccd": "19846136010",
+    "balance_ccd": "19846.13601",
+    "nonce": 8,
+    "credential_created_at": "202611",
+    "age_months": 1
+   },
+   "generated_at": "2026-12-09T19:55:25.543Z"
   }
  },
  "jobs": {
@@ -2507,6 +2654,326 @@
     }
    ]
   },
+  "22": {
+   "job_id": 22,
+   "scenario": "bad",
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892312,
+    "price": "1000000"
+   },
+   "spec_hash": "b8a1de93991d4cfcb7efea42b3d1b5840c8b5d0c882f56508a91ecbbbcf755eb",
+   "brief": {
+    "subject_agent_id": 1566,
+    "block": {
+     "height": 51892324,
+     "hash": "395092d1b94625324493d793b26da8f84079891d2aa3d0e969137f6d342be0f1",
+     "time": "2026-12-09T19:21:56.361Z"
+    },
+    "registry": "12802,0",
+    "agent": {
+     "token_id": "1e06000000000000",
+     "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+     "wallet": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+     "agent_uri": "https://gist.githubusercontent.com/AjKadri/bd4b959b1fffcecf9d780e2dc9d7698f/raw/1e9d661c9967f20fbc18b53f992936277f411be7/agent-card.json",
+     "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+     "status": "Active",
+     "has_external_reference": true
+    },
+    "account": {
+     "address": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+     "balance_micro_ccd": "19846136010",
+     "balance_ccd": "19846.13601",
+     "nonce": 8,
+     "credential_created_at": "202611",
+     "age_months": 1
+    },
+    "generated_at": "2026-12-09T19:22:00.879Z"
+   },
+   "brief_hash": "59fa3df2b5f67c8f21cdd8e673a0adc8f9420661526cdd50c5809ac80cce4c43",
+   "report": {
+    "ok": false,
+    "checks": [
+     {
+      "id": "subject_matches",
+      "ok": false,
+      "expected": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "actual": {
+       "subject_agent_id": 1566,
+       "token_id": "1e06000000000000"
+      },
+      "note": "brief must describe the agent the spec names"
+     },
+     {
+      "id": "block_height_fresh",
+      "ok": true,
+      "expected": ">= 51892312",
+      "actual": 51892324,
+      "note": "brief must be read at or after the spec minimum height"
+     },
+     {
+      "id": "required_fields_present",
+      "ok": true,
+      "expected": [
+       "agent.owner",
+       "agent.status",
+       "agent.card_hash",
+       "account.balance_ccd",
+       "account.age_months",
+       "block.height"
+      ],
+      "actual": "all present",
+      "note": "every required field resolves to a value"
+     },
+     {
+      "id": "delivery_hash_matches",
+      "ok": true,
+      "expected": "59fa3df2b5f67c8f21cdd8e673a0adc8f9420661526cdd50c5809ac80cce4c43",
+      "actual": "59fa3df2b5f67c8f21cdd8e673a0adc8f9420661526cdd50c5809ac80cce4c43",
+      "note": "sha256(canonical brief) equals the hash anchored on chain"
+     },
+     {
+      "id": "claims_match_chain",
+      "ok": true,
+      "expected": {
+       "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+       "status": "Active",
+       "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+       "balance_micro_ccd": "19846136010"
+      },
+      "actual": {
+       "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+       "status": "Active",
+       "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+       "balance_micro_ccd": "19846136010"
+      },
+      "note": "owner, status, card hash and balance re-read from the registry and node at the brief block"
+     }
+    ],
+    "spec_hash": "b8a1de93991d4cfcb7efea42b3d1b5840c8b5d0c882f56508a91ecbbbcf755eb",
+    "brief_hash": "59fa3df2b5f67c8f21cdd8e673a0adc8f9420661526cdd50c5809ac80cce4c43",
+    "delivery_hash_onchain": "59fa3df2b5f67c8f21cdd8e673a0adc8f9420661526cdd50c5809ac80cce4c43"
+   },
+   "evidence_hash": "1bcd78b84d89b250140cdcc651519028499c8ee3d941a684144343816a1505e7",
+   "ruling": {
+    "job_id": 22,
+    "outcome": "Refund",
+    "note": "wrong subject delivered, mechanical report failed",
+    "mode": "manual",
+    "evidence_hash": "1bcd78b84d89b250140cdcc651519028499c8ee3d941a684144343816a1505e7",
+    "verification_ok": false,
+    "decided_at": "2026-12-09T19:26:41.425Z",
+    "proof": {
+     "scheme": "concordium-verify-and-access-v1",
+     "resource_id": "8982e86c2f38900d9976da3289da4e1f916a400b09ea81e74430e736cfd2e436",
+     "connection_id": "8bd8267e-1edf-4787-9841-94b604a3cedb",
+     "vra_tx": "cfde269cdb493c1e8451b0e4337c93f45c3fc90961e2904c706d89eaa3f1aec1",
+     "vaa_tx": "2b54d3cc8a43847363c54532e6a31de5119364adf8b2e5fac4362b3760bf0141",
+     "credential_id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+     "credential_type": "account",
+     "issuer": "did:ccd:testnet:idp:0",
+     "statement": "age 18 or over",
+     "verified_at": "2026-12-09T19:26:59.434Z",
+     "request": {
+      "type": "ConcordiumVerificationRequestV1",
+      "context": {
+       "type": "ConcordiumUnfilledContextInformationV1",
+       "given": [
+        {
+         "label": "Nonce",
+         "context": "0162cfc4350c3f9d64c0d04cb5332fcbfb5cf3cbdc1adaef62ce95d9590156d0"
+        },
+        {
+         "label": "ConnectionID",
+         "context": "8bd8267e-1edf-4787-9841-94b604a3cedb"
+        },
+        {
+         "label": "ResourceID",
+         "context": "8982e86c2f38900d9976da3289da4e1f916a400b09ea81e74430e736cfd2e436"
+        },
+        {
+         "label": "ContextString",
+         "context": "Surety arbiter ruling on job 22: Refund (manual). Ruling digest 8982e86c2f38900d. Evidence hash 1bcd78b84d89b250."
+        }
+       ],
+       "requested": [
+        "BlockHash"
+       ]
+      },
+      "subjectClaims": [
+       {
+        "type": "identity",
+        "source": [
+         "accountCredential",
+         "identityCredential"
+        ],
+        "statements": [
+         {
+          "type": "AttributeInRange",
+          "attributeTag": "dob",
+          "lower": "18000101",
+          "upper": "20081211"
+         }
+        ],
+        "issuers": [
+         "did:ccd:testnet:idp:0",
+         "did:ccd:testnet:idp:1",
+         "did:ccd:testnet:idp:3",
+         "did:ccd:testnet:idp:4",
+         "did:ccd:testnet:idp:5"
+        ]
+       }
+      ],
+      "transactionRef": "cfde269cdb493c1e8451b0e4337c93f45c3fc90961e2904c706d89eaa3f1aec1"
+     },
+     "presentation": {
+      "type": [
+       "VerifiablePresentation",
+       "ConcordiumVerifiablePresentationV1"
+      ],
+      "presentationContext": {
+       "type": "ConcordiumContextInformationV1",
+       "given": [
+        {
+         "label": "Nonce",
+         "context": "0162cfc4350c3f9d64c0d04cb5332fcbfb5cf3cbdc1adaef62ce95d9590156d0"
+        },
+        {
+         "label": "ConnectionID",
+         "context": "8bd8267e-1edf-4787-9841-94b604a3cedb"
+        },
+        {
+         "label": "ResourceID",
+         "context": "8982e86c2f38900d9976da3289da4e1f916a400b09ea81e74430e736cfd2e436"
+        },
+        {
+         "label": "ContextString",
+         "context": "Surety arbiter ruling on job 22: Refund (manual). Ruling digest 8982e86c2f38900d. Evidence hash 1bcd78b84d89b250."
+        }
+       ],
+       "requested": [
+        {
+         "label": "BlockHash",
+         "context": "69eaa5162d34c33a7f7056201681dc71cff706a1f43877b4aa93583d645ab11d"
+        }
+       ]
+      },
+      "verifiableCredential": [
+       {
+        "type": [
+         "VerifiableCredential",
+         "ConcordiumVerifiableCredentialV1",
+         "ConcordiumAccountBasedCredential"
+        ],
+        "credentialSubject": {
+         "id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+         "statement": [
+          {
+           "type": "AttributeInRange",
+           "attributeTag": "dob",
+           "lower": "18000101",
+           "upper": "20081211"
+          }
+         ]
+        },
+        "issuer": "did:ccd:testnet:idp:0",
+        "proof": {
+         "created": "2026-12-09T19:26:54.226Z",
+         "proofValue": "000000000000000102a7b7b5e8f0874781da0ecef581b7fd375ed291bd65110199b29477496f1f6cbaddaee187e92e24b194133c14392724de977c8b1768d65f23a2cc486ff0ffe35a1ad16c899d81568b68b6a682bf1a130114895c1d30d8c31bf208fd20357b82c78a7da07da06d3964216054f0bf368eb6a29d2c56c4c68cbca3c1dc7f25741328a86967eb9e99e4be20916e226c945358aa94cc5cfc153e054f773aba588d481344a130236032ec614997ab957d16bc5dde1675250688b900fea820ee2da804935ff348aedf8f86c271656b03dec757ce5d5647c6e5e1ac97567dd09dca22931e2334b8cd8b4cf70691e82ea10c77ec18b9e6cf4d04c85d43440e41092557dc410810ad7830060ac31484afbf47112eaa14aa1e536532fa2d4819a47f2a08a8080000000781092bb818aebd69aeeeb9a066b0a7208d3387714d4e7ea57d0795139eafb2b278911c67a2921e212cf5a26cfb46b20695277a787019b89a86593890227c40a1bd79edf77062310b7ebceee0c385c7faa0b011c71e7b5be8568d5c74771df4ebb4983d5e54c687e9f2bf5bcf044b7e4998068369f75b03a5294301e580cef1fca0cfaa1db4417717631c9b1d7736bdbeae2f1cc9ef01be24431aa8ef5ca25bf35ba029e27ef86418842aac4edd7712b86cc10dcab8f21b77b48e4dd4fa0d55c4888fc916f9ad7346363d8e0cb0dd5810140aedb0975bd4c2231132b3fcba680ae4f80023fe47b4b7569634b2968dbc34b0ff027fb7f6904502b78e4cf8813f4e55c9607e0b9f1d9ce585d0fa474813fccd94a62baef565baa1b72186608765789049f7969c7f7735b0921ef15b079a6dd71c223033311ae3d610b4b41cae390471847ec039e1763831971718aa1aebef93adc8a2ae295b49356386aa10e9de53dc688e8ff0670f9e69eab2516c750a605a05ed98e67103a15486ca2cc2da59eb942a0c4c701b0c631aadd6b847a266154344e5d58fc311479b4d10657f1e3183898fbd78ef9115632395ffc15b6d8d10855d3e94ba756d4f16ef386bef076f97bfdd9feb20a9480fa7f95470de59fa6dcb89a24739b4182c39cbd210db4bc0c58d2ad73c9cc7a426c224e0f39fb0546052957df64b32b7aa4e67b0c995263e273905f6e438fd5abe07dffa09779d4285a3c4b5f7e8fa55c39f1cacda3e778ca0619d09e8f9cb569f3669fbfe033ed2a598fe6fcee895641a0b010976765ffe89892f68ecd2b5e3b80798a3665afbe770eebc82b287ab081f02aa7e8ad5f0febdb3baf742b9f096392cd185f6871e74dab2e9e7130cddf68b432525649b80b8addac41dbbdd4d332c56f44d9dfa9907d968747cb6f5df7ce1c671bd78d1960ad555707daf2a6d23918848ce60a618dc3eb9b30dc72fe46dec970de93cd873aa9a33230f8e96cbd740136e714e7a0c85b83f5cf13eece978ce32c8df0de5b1e34f",
+         "type": "ConcordiumZKProofV4"
+        }
+       }
+      ],
+      "proof": {
+       "created": "2026-12-09T19:26:54.226Z",
+       "proofValue": "",
+       "type": "ConcordiumWeakLinkingProofV1"
+      }
+     }
+    }
+   },
+   "ruling_hash": "463f081b91e65b0ed5807f378c57d529c03d394aa2e7977f803a5b653336aace",
+   "quote_payment": {
+    "tx": "c537ea21011ad264f5e7edf9dd7e7a0a7a9eaff514ae9d331bf19cfbd07fdf6b",
+    "url": "https://ccdexplorer.io/testnet/transaction/c537ea21011ad264f5e7edf9dd7e7a0a7a9eaff514ae9d331bf19cfbd07fdf6b"
+   },
+   "timeline": [
+    {
+     "step": "quote_paid_x402",
+     "actor": "buyer",
+     "tx": "c537ea21011ad264f5e7edf9dd7e7a0a7a9eaff514ae9d331bf19cfbd07fdf6b",
+     "url": "https://ccdexplorer.io/testnet/transaction/c537ea21011ad264f5e7edf9dd7e7a0a7a9eaff514ae9d331bf19cfbd07fdf6b",
+     "block": null,
+     "at": "2026-12-09T19:21:46.618Z",
+     "detail": {
+      "fee_micro_ccd": "10000"
+     }
+    },
+    {
+     "at": "2026-12-09T19:21:54.003Z",
+     "step": "job_opened",
+     "actor": "buyer",
+     "tx": "09016a80f3b472c6f05e59156f3bd25e1524835306244d682be4e1c4d6a53316",
+     "url": "https://ccdexplorer.io/testnet/transaction/09016a80f3b472c6f05e59156f3bd25e1524835306244d682be4e1c4d6a53316",
+     "block": "f515b907a45a7227419955abdab5eb15f907ee8a1dc9bba74b60d4fef8de357a",
+     "detail": {
+      "amount_micro_ccd": "1000000",
+      "buyer_agent_id": 2163,
+      "seller_agent_id": 2164
+     }
+    },
+    {
+     "at": "2026-12-09T19:22:07.430Z",
+     "step": "delivered",
+     "actor": "seller",
+     "tx": "85c67785501d4ba8d925ac426a89a23ec194656b91327ff4ab73f0093e66820b",
+     "url": "https://ccdexplorer.io/testnet/transaction/85c67785501d4ba8d925ac426a89a23ec194656b91327ff4ab73f0093e66820b",
+     "block": "3ea96786202b0b08631a6eb9f5039edde9c46d1669bb63d4994896a77be312b5",
+     "detail": {
+      "delivery_hash": "59fa3df2b5f67c8f21cdd8e673a0adc8f9420661526cdd50c5809ac80cce4c43",
+      "brief_block": 51892324
+     }
+    },
+    {
+     "at": "2026-12-09T19:22:15.500Z",
+     "step": "contested",
+     "actor": "buyer",
+     "tx": "07e2ab9af64f3929a3b31c857cdea5b93a00c24918692eb7d3fddabffe15cbb2",
+     "url": "https://ccdexplorer.io/testnet/transaction/07e2ab9af64f3929a3b31c857cdea5b93a00c24918692eb7d3fddabffe15cbb2",
+     "block": "3fbf0381738d0613c99324f8c8f5f5b8a085782865f6eaf02f194a01568ce812",
+     "detail": {
+      "evidence_hash": "1bcd78b84d89b250140cdcc651519028499c8ee3d941a684144343816a1505e7",
+      "failed_checks": [
+       "subject_matches"
+      ]
+     }
+    },
+    {
+     "at": "2026-12-09T19:27:07.553Z",
+     "step": "decided",
+     "actor": "arbiter",
+     "tx": "1601fe716d2ce8199771a877c6e60233893f83f9d2336bea13ebbab60d0b3cb5",
+     "url": "https://ccdexplorer.io/testnet/transaction/1601fe716d2ce8199771a877c6e60233893f83f9d2336bea13ebbab60d0b3cb5",
+     "block": "043c9a192965de915dfc4da1d5d7edd81b8ab879a1739fe8c9d2c18189bd003e",
+     "detail": {
+      "outcome": "Refund",
+      "ruling_hash": "463f081b91e65b0ed5807f378c57d529c03d394aa2e7977f803a5b653336aace",
+      "mode": "manual"
+     }
+    }
+   ]
+  },
   "23": {
    "job_id": 23,
    "scenario": "clean",
@@ -2670,6 +3137,646 @@
      "tx": "a4e1f2bb986466adf3ad6a55a13ea2428947d0bfca79e79021e173b0bff82b25",
      "url": "https://ccdexplorer.io/testnet/transaction/a4e1f2bb986466adf3ad6a55a13ea2428947d0bfca79e79021e173b0bff82b25",
      "block": "826fa334c2bad8571e0bf90a108438327278be339d16a2425aa5200e869454ea"
+    }
+   ]
+  },
+  "25": {
+   "job_id": 25,
+   "scenario": "bad",
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892970,
+    "price": "1000000"
+   },
+   "spec_hash": "6bdaac7d8b58ec4cb61339fa2a04c4446548f07a07e090595f40f075a55c4d9a",
+   "brief": {
+    "subject_agent_id": 1565,
+    "block": {
+     "height": 51887970,
+     "hash": "75c6b42daac26cfcdcea50d7b4372349fa1fb631d75790b6069a2c5b088b7e3e",
+     "time": "2026-12-09T16:56:48.361Z"
+    },
+    "registry": "12802,0",
+    "agent": {
+     "token_id": "1d06000000000000",
+     "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "wallet": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "agent_uri": "https://agentcards.site/4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk/b8a6eb6461614e87.json",
+     "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+     "status": "Active",
+     "has_external_reference": true
+    },
+    "account": {
+     "address": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "balance_micro_ccd": "19891163695",
+     "balance_ccd": "19891.163695",
+     "nonce": 20,
+     "credential_created_at": "202611",
+     "age_months": 1
+    },
+    "generated_at": "2026-12-09T19:44:01.890Z"
+   },
+   "brief_hash": "615e7f64cdb8b5a6f80594f30649291a986c73def279646d459cb2385aabf0e0",
+   "report": {
+    "ok": false,
+    "checks": [
+     {
+      "id": "subject_matches",
+      "ok": true,
+      "expected": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "actual": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "note": "brief must describe the agent the spec names"
+     },
+     {
+      "id": "block_height_fresh",
+      "ok": false,
+      "expected": ">= 51892970",
+      "actual": 51887970,
+      "note": "brief must be read at or after the spec minimum height"
+     },
+     {
+      "id": "required_fields_present",
+      "ok": true,
+      "expected": [
+       "agent.owner",
+       "agent.status",
+       "agent.card_hash",
+       "account.balance_ccd",
+       "account.age_months",
+       "block.height"
+      ],
+      "actual": "all present",
+      "note": "every required field resolves to a value"
+     },
+     {
+      "id": "delivery_hash_matches",
+      "ok": true,
+      "expected": "615e7f64cdb8b5a6f80594f30649291a986c73def279646d459cb2385aabf0e0",
+      "actual": "615e7f64cdb8b5a6f80594f30649291a986c73def279646d459cb2385aabf0e0",
+      "note": "sha256(canonical brief) equals the hash anchored on chain"
+     },
+     {
+      "id": "claims_match_chain",
+      "ok": true,
+      "expected": {
+       "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+       "status": "Active",
+       "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+       "balance_micro_ccd": "19891163695"
+      },
+      "actual": {
+       "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+       "status": "Active",
+       "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+       "balance_micro_ccd": "19891163695"
+      },
+      "note": "owner, status, card hash and balance re-read from the registry and node at the brief block"
+     }
+    ],
+    "spec_hash": "6bdaac7d8b58ec4cb61339fa2a04c4446548f07a07e090595f40f075a55c4d9a",
+    "brief_hash": "615e7f64cdb8b5a6f80594f30649291a986c73def279646d459cb2385aabf0e0",
+    "delivery_hash_onchain": "615e7f64cdb8b5a6f80594f30649291a986c73def279646d459cb2385aabf0e0"
+   },
+   "evidence_hash": "d924ec822409af5a2b918d0cbe3236d7cd136abb2f9936c1f09a6ca6e241f0c8",
+   "ruling": {
+    "job_id": 25,
+    "outcome": "Refund",
+    "note": "stale brief, mechanical report failed",
+    "mode": "manual",
+    "evidence_hash": "d924ec822409af5a2b918d0cbe3236d7cd136abb2f9936c1f09a6ca6e241f0c8",
+    "verification_ok": false,
+    "decided_at": "2026-12-09T19:49:05.766Z",
+    "proof": {
+     "scheme": "concordium-verify-and-access-v1",
+     "resource_id": "18d2a6ae85e3f2ad42cd0588261cfa992816da3f8fee1f46048cfdae07a0f251",
+     "connection_id": "4a8b68cd-9fd2-40e4-a9fb-a44bb0cbc59e",
+     "vra_tx": "093b850418d4964730d9bf04336a6caa8b454dfa98b953b2891ab97dd896262a",
+     "vaa_tx": "aa0647b250c8f0745c7e26af6835593bf38d4fbc55c534ffe6dc88effd14bba2",
+     "credential_id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+     "credential_type": "account",
+     "issuer": "did:ccd:testnet:idp:0",
+     "statement": "age 18 or over",
+     "verified_at": "2026-12-09T19:49:37.440Z",
+     "request": {
+      "type": "ConcordiumVerificationRequestV1",
+      "context": {
+       "type": "ConcordiumUnfilledContextInformationV1",
+       "given": [
+        {
+         "label": "Nonce",
+         "context": "0281a7dc660b95bd281b601ce5e49344cf66b95265b8a649d4398a0ce3e5eb59"
+        },
+        {
+         "label": "ConnectionID",
+         "context": "4a8b68cd-9fd2-40e4-a9fb-a44bb0cbc59e"
+        },
+        {
+         "label": "ResourceID",
+         "context": "18d2a6ae85e3f2ad42cd0588261cfa992816da3f8fee1f46048cfdae07a0f251"
+        },
+        {
+         "label": "ContextString",
+         "context": "Surety arbiter ruling on job 25: Refund (manual). Ruling digest 18d2a6ae85e3f2ad. Evidence hash d924ec822409af5a."
+        }
+       ],
+       "requested": [
+        "BlockHash"
+       ]
+      },
+      "subjectClaims": [
+       {
+        "type": "identity",
+        "source": [
+         "accountCredential",
+         "identityCredential"
+        ],
+        "statements": [
+         {
+          "type": "AttributeInRange",
+          "attributeTag": "dob",
+          "lower": "18000101",
+          "upper": "20081211"
+         }
+        ],
+        "issuers": [
+         "did:ccd:testnet:idp:0",
+         "did:ccd:testnet:idp:1",
+         "did:ccd:testnet:idp:3",
+         "did:ccd:testnet:idp:4",
+         "did:ccd:testnet:idp:5"
+        ]
+       }
+      ],
+      "transactionRef": "093b850418d4964730d9bf04336a6caa8b454dfa98b953b2891ab97dd896262a"
+     },
+     "presentation": {
+      "type": [
+       "VerifiablePresentation",
+       "ConcordiumVerifiablePresentationV1"
+      ],
+      "presentationContext": {
+       "type": "ConcordiumContextInformationV1",
+       "given": [
+        {
+         "label": "Nonce",
+         "context": "0281a7dc660b95bd281b601ce5e49344cf66b95265b8a649d4398a0ce3e5eb59"
+        },
+        {
+         "label": "ConnectionID",
+         "context": "4a8b68cd-9fd2-40e4-a9fb-a44bb0cbc59e"
+        },
+        {
+         "label": "ResourceID",
+         "context": "18d2a6ae85e3f2ad42cd0588261cfa992816da3f8fee1f46048cfdae07a0f251"
+        },
+        {
+         "label": "ContextString",
+         "context": "Surety arbiter ruling on job 25: Refund (manual). Ruling digest 18d2a6ae85e3f2ad. Evidence hash d924ec822409af5a."
+        }
+       ],
+       "requested": [
+        {
+         "label": "BlockHash",
+         "context": "9651a0cf4cc7cc17f23c9609d9d6b1d9d7aeaf41f40795b49f7eb2c27ffe2470"
+        }
+       ]
+      },
+      "verifiableCredential": [
+       {
+        "type": [
+         "VerifiableCredential",
+         "ConcordiumVerifiableCredentialV1",
+         "ConcordiumAccountBasedCredential"
+        ],
+        "credentialSubject": {
+         "id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+         "statement": [
+          {
+           "type": "AttributeInRange",
+           "attributeTag": "dob",
+           "lower": "18000101",
+           "upper": "20081211"
+          }
+         ]
+        },
+        "issuer": "did:ccd:testnet:idp:0",
+        "proof": {
+         "created": "2026-12-09T19:49:20.711Z",
+         "proofValue": "000000000000000102aa5038ed5684ea7fa021eef1cd333ba98e61f943264b360c48e5a066d2ee8f05d1bdfed5e1b46d41a9225568e113845ab3a5ce15c12b3f41dc67ea4b5af88740dad3f0f7d2f6dc17f2224c6d799d05763598197ad26607aa38c8acd96f5b910ab0be7f0bce65c3581c2571e124b1a8f96337e09cde932c82d658600ac193a745f4eaaf4a33904bdf1de28846643be53994cb31df7f60f844bc81c84ffe458d6b57d18cddf80a057f8d8a547b4762c66bc6599bf2add792f8e39a8388b1e977ed62cd3616a3db0887a7db45b1cab220a30e48dbe65b38f2f1549b6edbf2afe7c705307393dc60dcdd4dd5e577a88ff56b3289d6c10f2989f2cd6e6442a60e24124a8d78f6bfaeb9228491287db45dc7426972d499c355731f33a8eb5482e1d8a10000000797478e9709b9b38d6cc087313015768d86774ace3b3953d5e53106f4a221a8ce12a7d7c2db129d2a1cce5110348234ed8a5c6a29b54ec82b97c830d1aeb52dd9608540cd89a953186d902c15f8de79a29abe802fbb1254d6b5593da9e0497c88a9b41b22622469e9e1edd7e642316f8b1b5a6a7821ae5fa28a4759365814cb71c622e4b956aa560c2b7e2d7816357c13a0fd324d82b351522b9a308167620c3d7a52e32db1792c0223a58602b70b4969d4f91a6953e6246dfaec2a96d1a524de8aaaa145ee89ceefa38448ce9c2e5672c0987cd66fd8eb69416306cbbba5ee2524baac0a00ece58a6ad75210aebe6805aaa32bc162881ec48033bb38d3817d146cc1311b2b6dca0abc04a1bf33999da01b1acae1a5e5e4cb5cd6c3b237f94c448194e1d7cdc17a71b3e9e3f2ca64aed72a121e063f96108217142690f676395f6c45d84c0fcf2644a15e4a5826f85c75a227b360fa748e38970162fbe2b4f0d75e72fc89204a4b260378ed48b2204d3f369c050e42edc2f26387abede22677438b4d0ee2d5740646a6945d90a3a2733ba6ba73fb0abb602facee02f5880dce8b2ae190ba852387bc4905f76279c45a4c840e3d8aa1047fb75f5673dfdacac0b02cc74ca54321de37472ab715219873befb98a80ff3e6795b0024be0d20a2f56ea986daaab1d5215f9781e4d5cc4bad0103a91d24985697752da6cf5634afd357f79b4b2a00a6b819189829e2dcd2b1759093c9eb84edc0ef364382ae1553af742038340f47da309a554c2cc7b7a260a0a910f3d4f9376d7161c3eb3c2011407d95ebde0c9cf64338521f6f5050218c4652af6db42b77d65c14b65c39184c7c88057b654520404e354cc190be9deefa6a8f3291940433351f43c643a81ffa0053ad5aec51bc8593140f2b0f183f61442e25abe694f6ee4b24a2e6a18fbaa5b01b2e83c20c4edc2fa7df03b7572ce0fba310b476c75a31252e3990adcee7cf02965fffdbfd22e1d80f9560e55b98ef3de59237f4da239f7c4bcd7162040049cdc3",
+         "type": "ConcordiumZKProofV4"
+        }
+       }
+      ],
+      "proof": {
+       "created": "2026-12-09T19:49:20.711Z",
+       "proofValue": "",
+       "type": "ConcordiumWeakLinkingProofV1"
+      }
+     }
+    }
+   },
+   "ruling_hash": "2ed35260ff30ca5d958c3acee587f2a6ea556a1100b9ca78215946b6914e47c2",
+   "quote_payment": {
+    "tx": "5811822c59976f4cd428de104f6bd3211a1487ad5505044a874439b5bb2eb259",
+    "url": "https://ccdexplorer.io/testnet/transaction/5811822c59976f4cd428de104f6bd3211a1487ad5505044a874439b5bb2eb259"
+   },
+   "timeline": [
+    {
+     "step": "quote_paid_x402",
+     "actor": "buyer",
+     "tx": "5811822c59976f4cd428de104f6bd3211a1487ad5505044a874439b5bb2eb259",
+     "url": "https://ccdexplorer.io/testnet/transaction/5811822c59976f4cd428de104f6bd3211a1487ad5505044a874439b5bb2eb259",
+     "block": null,
+     "at": "2026-12-09T19:43:46.045Z",
+     "detail": {
+      "fee_micro_ccd": "10000"
+     }
+    },
+    {
+     "at": "2026-12-09T19:44:00.099Z",
+     "step": "job_opened",
+     "actor": "buyer",
+     "tx": "947220644c2569e95ff9e07d983309eecbb2a9eeebd41a98ef4d6b04af80951b",
+     "url": "https://ccdexplorer.io/testnet/transaction/947220644c2569e95ff9e07d983309eecbb2a9eeebd41a98ef4d6b04af80951b",
+     "block": "55ba37c88a2029eef9ef3a72461604e3941ef840dcfbd4bf45798d5a48c0579d",
+     "detail": {
+      "amount_micro_ccd": "1000000",
+      "buyer_agent_id": 2163,
+      "seller_agent_id": 2164
+     }
+    },
+    {
+     "at": "2026-12-09T19:44:09.396Z",
+     "step": "delivered",
+     "actor": "seller",
+     "tx": "5318f5d60199b86c439c7f482f0ad9fed140b023b9f5c4a55cbfea9729a13058",
+     "url": "https://ccdexplorer.io/testnet/transaction/5318f5d60199b86c439c7f482f0ad9fed140b023b9f5c4a55cbfea9729a13058",
+     "block": "2e81a7e494d7344c83c27430eff6cd2a7c8775fdd91ca2a7264ac43b66461f2c",
+     "detail": {
+      "delivery_hash": "615e7f64cdb8b5a6f80594f30649291a986c73def279646d459cb2385aabf0e0",
+      "brief_block": 51887970
+     }
+    },
+    {
+     "at": "2026-12-09T19:44:17.441Z",
+     "step": "contested",
+     "actor": "buyer",
+     "tx": "95b7a0ef19128987f150bdfb23338a258872bd9380772b6eca02289737510cd1",
+     "url": "https://ccdexplorer.io/testnet/transaction/95b7a0ef19128987f150bdfb23338a258872bd9380772b6eca02289737510cd1",
+     "block": "a983d67feeb8505f42f8bf17bcaff586100f60817534df5703321c5875d9cc85",
+     "detail": {
+      "evidence_hash": "d924ec822409af5a2b918d0cbe3236d7cd136abb2f9936c1f09a6ca6e241f0c8",
+      "failed_checks": [
+       "block_height_fresh"
+      ]
+     }
+    },
+    {
+     "at": "2026-12-09T19:49:45.443Z",
+     "step": "decided",
+     "actor": "arbiter",
+     "tx": "c478a18ceb518815bf2ef69d1852b452d650490654e51ca9770e03e553022241",
+     "url": "https://ccdexplorer.io/testnet/transaction/c478a18ceb518815bf2ef69d1852b452d650490654e51ca9770e03e553022241",
+     "block": "d6857ccd388615f39f45a60e7e4963ac13c1733416d28b096d66868a9ce5ccf5",
+     "detail": {
+      "outcome": "Refund",
+      "ruling_hash": "2ed35260ff30ca5d958c3acee587f2a6ea556a1100b9ca78215946b6914e47c2",
+      "mode": "manual"
+     }
+    }
+   ]
+  },
+  "28": {
+   "job_id": 28,
+   "scenario": "bad",
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51893314,
+    "price": "1000000"
+   },
+   "spec_hash": "67a154494e9e77e0311dc6bbac4c88a5f6e15296049eb8267820d880b7ca7348",
+   "brief": {
+    "subject_agent_id": 1566,
+    "block": {
+     "height": 51893327,
+     "hash": "f140ef7a29e6328cbc9e06f173003ee2b7e09a948a4089068db883f93e98a082",
+     "time": "2026-12-09T19:55:22.361Z"
+    },
+    "registry": "12802,0",
+    "agent": {
+     "token_id": "1e06000000000000",
+     "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+     "wallet": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+     "agent_uri": "https://gist.githubusercontent.com/AjKadri/bd4b959b1fffcecf9d780e2dc9d7698f/raw/1e9d661c9967f20fbc18b53f992936277f411be7/agent-card.json",
+     "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+     "status": "Active",
+     "has_external_reference": true
+    },
+    "account": {
+     "address": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+     "balance_micro_ccd": "19846136010",
+     "balance_ccd": "19846.13601",
+     "nonce": 8,
+     "credential_created_at": "202611",
+     "age_months": 1
+    },
+    "generated_at": "2026-12-09T19:55:25.543Z"
+   },
+   "brief_hash": "1f1391b89f62c1d7cdbbb28d3f4ec76e584ed9a3970bfaac900bae391f81ef42",
+   "report": {
+    "ok": false,
+    "checks": [
+     {
+      "id": "subject_matches",
+      "ok": false,
+      "expected": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "actual": {
+       "subject_agent_id": 1566,
+       "token_id": "1e06000000000000"
+      },
+      "note": "brief must describe the agent the spec names"
+     },
+     {
+      "id": "block_height_fresh",
+      "ok": true,
+      "expected": ">= 51893314",
+      "actual": 51893327,
+      "note": "brief must be read at or after the spec minimum height"
+     },
+     {
+      "id": "required_fields_present",
+      "ok": true,
+      "expected": [
+       "agent.owner",
+       "agent.status",
+       "agent.card_hash",
+       "account.balance_ccd",
+       "account.age_months",
+       "block.height"
+      ],
+      "actual": "all present",
+      "note": "every required field resolves to a value"
+     },
+     {
+      "id": "delivery_hash_matches",
+      "ok": true,
+      "expected": "1f1391b89f62c1d7cdbbb28d3f4ec76e584ed9a3970bfaac900bae391f81ef42",
+      "actual": "1f1391b89f62c1d7cdbbb28d3f4ec76e584ed9a3970bfaac900bae391f81ef42",
+      "note": "sha256(canonical brief) equals the hash anchored on chain"
+     },
+     {
+      "id": "claims_match_chain",
+      "ok": true,
+      "expected": {
+       "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+       "status": "Active",
+       "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+       "balance_micro_ccd": "19846136010"
+      },
+      "actual": {
+       "owner": "36kPRW68sAnUx9HV949dTWNydj3dZSnMeE3aFZgFw54LQGGRUh",
+       "status": "Active",
+       "card_hash": "5dfa125f524e1339749d860ac11cf89ccefddec220169aa118ea2ab54aa676f7",
+       "balance_micro_ccd": "19846136010"
+      },
+      "note": "owner, status, card hash and balance re-read from the registry and node at the brief block"
+     }
+    ],
+    "spec_hash": "67a154494e9e77e0311dc6bbac4c88a5f6e15296049eb8267820d880b7ca7348",
+    "brief_hash": "1f1391b89f62c1d7cdbbb28d3f4ec76e584ed9a3970bfaac900bae391f81ef42",
+    "delivery_hash_onchain": "1f1391b89f62c1d7cdbbb28d3f4ec76e584ed9a3970bfaac900bae391f81ef42"
+   },
+   "evidence_hash": "ae62b4b1f557a3fb01582a5335161cb519c1b09f4bde007efc3b939fbdcdc0f0",
+   "ruling": {
+    "job_id": 28,
+    "outcome": "Refund",
+    "note": "wrong subject delivered, mechanical report failed",
+    "mode": "manual",
+    "evidence_hash": "ae62b4b1f557a3fb01582a5335161cb519c1b09f4bde007efc3b939fbdcdc0f0",
+    "verification_ok": false,
+    "decided_at": "2026-12-09T20:02:09.180Z",
+    "proof": {
+     "scheme": "concordium-verify-and-access-v1",
+     "resource_id": "70d81c68e4196affcda727245d04c4824723c017998c383cbd90595c4a16f465",
+     "connection_id": "26f71803-05b1-4cbf-89df-498b996a04fd",
+     "vra_tx": "037d3244955b53ffe8ec5520313b061225459930b59d47381322525feb8ce47c",
+     "vaa_tx": "91a36abacc73ddabe08ae6516b0775b0af2a4e2b94bbc877ab77165cba6bb748",
+     "credential_id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+     "credential_type": "account",
+     "issuer": "did:ccd:testnet:idp:0",
+     "statement": "age 18 or over",
+     "verified_at": "2026-12-09T20:03:35.218Z",
+     "request": {
+      "type": "ConcordiumVerificationRequestV1",
+      "context": {
+       "type": "ConcordiumUnfilledContextInformationV1",
+       "given": [
+        {
+         "label": "Nonce",
+         "context": "cff3131b8acf49fb6e382c3d5f1c09e2bf64472e173f42b5b5e2ae73fed65287"
+        },
+        {
+         "label": "ConnectionID",
+         "context": "26f71803-05b1-4cbf-89df-498b996a04fd"
+        },
+        {
+         "label": "ResourceID",
+         "context": "70d81c68e4196affcda727245d04c4824723c017998c383cbd90595c4a16f465"
+        },
+        {
+         "label": "ContextString",
+         "context": "Surety arbiter ruling on job 28: Refund (manual). Ruling digest 70d81c68e4196aff. Evidence hash ae62b4b1f557a3fb."
+        }
+       ],
+       "requested": [
+        "BlockHash"
+       ]
+      },
+      "subjectClaims": [
+       {
+        "type": "identity",
+        "source": [
+         "accountCredential",
+         "identityCredential"
+        ],
+        "statements": [
+         {
+          "type": "AttributeInRange",
+          "attributeTag": "dob",
+          "lower": "18000101",
+          "upper": "20081211"
+         }
+        ],
+        "issuers": [
+         "did:ccd:testnet:idp:0",
+         "did:ccd:testnet:idp:1",
+         "did:ccd:testnet:idp:3",
+         "did:ccd:testnet:idp:4",
+         "did:ccd:testnet:idp:5"
+        ]
+       }
+      ],
+      "transactionRef": "037d3244955b53ffe8ec5520313b061225459930b59d47381322525feb8ce47c"
+     },
+     "presentation": {
+      "type": [
+       "VerifiablePresentation",
+       "ConcordiumVerifiablePresentationV1"
+      ],
+      "presentationContext": {
+       "type": "ConcordiumContextInformationV1",
+       "given": [
+        {
+         "label": "Nonce",
+         "context": "cff3131b8acf49fb6e382c3d5f1c09e2bf64472e173f42b5b5e2ae73fed65287"
+        },
+        {
+         "label": "ConnectionID",
+         "context": "26f71803-05b1-4cbf-89df-498b996a04fd"
+        },
+        {
+         "label": "ResourceID",
+         "context": "70d81c68e4196affcda727245d04c4824723c017998c383cbd90595c4a16f465"
+        },
+        {
+         "label": "ContextString",
+         "context": "Surety arbiter ruling on job 28: Refund (manual). Ruling digest 70d81c68e4196aff. Evidence hash ae62b4b1f557a3fb."
+        }
+       ],
+       "requested": [
+        {
+         "label": "BlockHash",
+         "context": "87c68eb4c80f1cb7f59fd5da8262824428c2c1417057289d7e15c20aedd823dd"
+        }
+       ]
+      },
+      "verifiableCredential": [
+       {
+        "type": [
+         "VerifiableCredential",
+         "ConcordiumVerifiableCredentialV1",
+         "ConcordiumAccountBasedCredential"
+        ],
+        "credentialSubject": {
+         "id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+         "statement": [
+          {
+           "type": "AttributeInRange",
+           "attributeTag": "dob",
+           "lower": "18000101",
+           "upper": "20081211"
+          }
+         ]
+        },
+        "issuer": "did:ccd:testnet:idp:0",
+        "proof": {
+         "created": "2026-12-09T20:02:29.405Z",
+         "proofValue": "000000000000000102b5d7e6f5e63d72d77b027a710df13b047ddeee1d74b0cebf7345e25e4ae29a67a7060c9f1d6e3e972a05a351037751d6a752fbed6ec35101cdcf916fb95b59451d3d862ad4cf0a2473b9663c957972454a49a77d467627069782551193f95223844b0745dcd8babe966bc5a6fb4a74e54fb97b7cf6ccdc5949a41f8e14c187d3e3b9ae4fae58bf439935d0fdd84d9000aa15bd14a1ac167b7f4c6fe5e18ce1f68c703e8ecf6d53bc19a7ca4ba571289093d3fac5a2e6eab6b191bc7418b4821f17b245f9fc46fcd512fc8d828dd94e4e4d7d6e69745c99429c829fee7ddd08a44da279ebc69c18157b009bdb7d71842f6c7133de8ab4c59bf97617d8efa9845b52ed8350fb4ab662845b7d62ba34aaadeeb6d4002638b9bc770366c930aa4bee0000000790433ffec96aa6731938c0a8d24c2e4ecb66c98c6e00edc83f7675a9e0b964552b987fa5968670aed4b6d7c50c8e6fcab744a6ddec2c08f11ebd2bda2d43f8a16384376ba40b54a5b956c90782ec4c6fad0c46740878a31821e0787d1182566fb40e978646801285912115a02fd2c52384ef89348c0338d54b6a44f8b907eebe342371683204f37eff26b5ac1f26d11692b2d1c0acdb513b9aa53d4c3f08ed05b5970e2ff7e7c812331e53d487ee5fecee13ea65fd7869afa757f6add68e62538b94c46d03ceb003a9affa1bb046cf4912be2ca93488ec31b1d42386080473b482f691164a5e762e94816d585709a2e599381ea0e11afe06876f686e5e9a9a6a990e1ea578f621cc050240eebd5488402f15fd2903895dbc9ca5f7b693553c12b6d418f8e9cb0580a54c63fcaeab84198937a4ed519a01a028246b127728b879a1613398f7ccb7610d4bc747d53111a1b17ecf9da825ca743f2a3ff2d8c87f3808c59793f9f38e574242b8776c5676b18fe032af859b824b76cfc51d68c44f66aa0b31f7245237f8142d1d929fc5d0f4a8f16a6f82d0703a0b48d1b2dc54fff44917ddc8db0bd7aa964d872952c41cd095356f1eba9422c5262690a474b8d1a498d14da9e140d707235d93dd4878eda961860ae410dba65f7289c86a850ccc8399107db520927b33a5e7bcf02a6ca25618d559b641b3649f892bc9d0564388eeba556ef32330238bfd6e0d62be4c1011a052c566c5e3c475e04acc5fb5c44eb85461b449f5bc8dc14bfd41820de9af204d2850eebd456c47c47ca80bde13676a80357dee4a39ec40890a0465868659bdc7f0b34af8900839deb4e003979b38c95d5ed683089b78a8ad191849121ffdea90ca0a5fd92ba48a31944c024152bb809e928cfa18b0f392a105575f14bfe3813ff9c1ae0726340710f9ab1e6aaa20fe10f72ff3986cb8b6439237dc33530e7bc088bd45fb1ee8e8c0fe1e24eeddc0871872c75a6c5d3cb6f0f9478f4588bdc848a8f249f094c51bb63dae9d9e550f22",
+         "type": "ConcordiumZKProofV4"
+        }
+       }
+      ],
+      "proof": {
+       "created": "2026-12-09T20:02:29.405Z",
+       "proofValue": "",
+       "type": "ConcordiumWeakLinkingProofV1"
+      }
+     }
+    }
+   },
+   "ruling_hash": "4b72804bacea60cbecbb5bff39d5651f8b7593985c36b43e8ee235dbdbde73b5",
+   "quote_payment": {
+    "tx": "b80b125ef7f4a80f87b7ee9e589225dff53d8b714c760a863a9b6f461ccfed9f",
+    "url": "https://ccdexplorer.io/testnet/transaction/b80b125ef7f4a80f87b7ee9e589225dff53d8b714c760a863a9b6f461ccfed9f"
+   },
+   "timeline": [
+    {
+     "step": "quote_paid_x402",
+     "actor": "buyer",
+     "tx": "b80b125ef7f4a80f87b7ee9e589225dff53d8b714c760a863a9b6f461ccfed9f",
+     "url": "https://ccdexplorer.io/testnet/transaction/b80b125ef7f4a80f87b7ee9e589225dff53d8b714c760a863a9b6f461ccfed9f",
+     "block": null,
+     "at": "2026-12-09T19:55:12.573Z",
+     "detail": {
+      "fee_micro_ccd": "10000"
+     }
+    },
+    {
+     "at": "2026-12-09T19:55:23.855Z",
+     "step": "job_opened",
+     "actor": "buyer",
+     "tx": "0bccf99631230a45696c171a4cf865f7f932343019c971deb3359c386a91b208",
+     "url": "https://ccdexplorer.io/testnet/transaction/0bccf99631230a45696c171a4cf865f7f932343019c971deb3359c386a91b208",
+     "block": "7d27cb3167945d995ff50721b3a82a1d104e7f413ea7d5de369b7f03aab698e6",
+     "detail": {
+      "amount_micro_ccd": "1000000",
+      "buyer_agent_id": 2163,
+      "seller_agent_id": 2164
+     }
+    },
+    {
+     "at": "2026-12-09T19:55:33.403Z",
+     "step": "delivered",
+     "actor": "seller",
+     "tx": "7c36d3a8931487f1a31b2d4a7a1cb7e85c77688b3bd2c98640abfd396aaa4d91",
+     "url": "https://ccdexplorer.io/testnet/transaction/7c36d3a8931487f1a31b2d4a7a1cb7e85c77688b3bd2c98640abfd396aaa4d91",
+     "block": "520d81b0dba44dc3a37a02872d3bd95a5e45b1ae0e271c68f8ebd4d3a5cb27d5",
+     "detail": {
+      "delivery_hash": "1f1391b89f62c1d7cdbbb28d3f4ec76e584ed9a3970bfaac900bae391f81ef42",
+      "brief_block": 51893327
+     }
+    },
+    {
+     "at": "2026-12-09T19:55:41.462Z",
+     "step": "contested",
+     "actor": "buyer",
+     "tx": "b96b867b13973bf030cad83a63ed297593dde811345f78b02dc1349c80aabe54",
+     "url": "https://ccdexplorer.io/testnet/transaction/b96b867b13973bf030cad83a63ed297593dde811345f78b02dc1349c80aabe54",
+     "block": "18e0a7bfc19bda0a8cef9e5ce3952d5a655707b58cc7fb0ae19fa76256bcd89b",
+     "detail": {
+      "evidence_hash": "ae62b4b1f557a3fb01582a5335161cb519c1b09f4bde007efc3b939fbdcdc0f0",
+      "failed_checks": [
+       "subject_matches"
+      ]
+     }
+    },
+    {
+     "at": "2026-12-09T20:03:47.390Z",
+     "step": "decided",
+     "actor": "arbiter",
+     "tx": "13006f1adde1336c28d1d34085ff4b6e8379b085b4536a25576550a7c7256148",
+     "url": "https://ccdexplorer.io/testnet/transaction/13006f1adde1336c28d1d34085ff4b6e8379b085b4536a25576550a7c7256148",
+     "block": "fb6e7c5927f3cc40e0673f527669db76e1b21cd6cc06a1cfa5eced2bbee3bb01",
+     "detail": {
+      "outcome": "Refund",
+      "ruling_hash": "4b72804bacea60cbecbb5bff39d5651f8b7593985c36b43e8ee235dbdbde73b5",
+      "mode": "manual"
+     }
     }
    ]
   }

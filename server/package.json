@@ -5,8 +5,8 @@
   "version": "0.1.0",
   "scripts": {
     "start": "node --experimental-strip-types src/index.ts",
-    "test": "node --experimental-strip-types --test test/guard.test.ts test/canon.test.ts",
-    "test:live": "node --experimental-strip-types --test test/verify.live.test.ts test/x402.live.test.ts",
+    "test": "node --experimental-strip-types --test test/guard.test.ts test/canon.test.ts test/arbiter-proof.test.ts",
+    "test:live": "node --experimental-strip-types --test test/verify.live.test.ts test/x402.live.test.ts test/arbiter-proof.live.test.ts",
     "mcp-demo": "node --experimental-strip-types scripts/mcp-client.ts",
     "typecheck": "tsc --noEmit"
   },

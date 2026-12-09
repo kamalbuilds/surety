@@ -18,6 +18,8 @@ services:
         value: 24.22.2
       - key: SURETY_TRUST_PROXY
         value: "1"
+      - key: SURETY_WALLETCONNECT_PROJECT_ID
+        value: 463e008e5a4ae5334e45f87d13904e4a
       - key: SURETY_BUYER_ADDRESS
         sync: false
       - key: SURETY_BUYER_KEY

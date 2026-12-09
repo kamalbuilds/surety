@@ -12,7 +12,7 @@ import { HttpError, requireArbiter, arbiterAuthorized, admitRun, clientIp } from
 import { sponsorSigned } from './sponsor.ts';
 import { startKeeper } from './keeper.ts';
 import { handleMcp } from './mcp.ts';
-import { openRulingRequest, decideWithProof, verifyStoredRuling, arbiterProofConfig } from './arbiter-proof.ts';
+import { openRulingRequest, decideWithProof, verifyStoredRuling, arbiterProofConfig, proofReadLimiter } from './arbiter-proof.ts';
 const WEB = ROOT + 'web/dist';
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.map': 'application/json', '.txt': 'text/plain' };
 
@@ -124,7 +124,11 @@ async function route(req: IncomingMessage, res: ServerResponse) {
     try { return send(res, 200, await openRulingRequest(Number(mm[1]), b.outcome, String(b.note ?? ''))); }
     catch (e: any) { throw e.status ? new HttpError(e.status, e.message) : new HttpError(422, e.message); }
   }
-  if (m === 'GET' && (mm = /^\/api\/jobs\/(\d+)\/ruling-proof$/.exec(p))) return send(res, 200, await verifyStoredRuling(Number(mm[1])));
+  if (m === 'GET' && (mm = /^\/api\/jobs\/(\d+)\/ruling-proof$/.exec(p))) {
+    const wait = proofReadLimiter.take(clientIp(req));
+    if (wait) throw new HttpError(429, 'ruling re-verification budget spent (30/hour per address)', { 'retry-after': String(wait) });
+    return send(res, 200, await verifyStoredRuling(Number(mm[1])));
+  }
   if (m === 'GET' && p === '/api/arbiter/config') return send(res, 200, arbiterProofConfig());
   if (m === 'GET' && (mm = /^\/api\/agents\/(\d+)\/reputation$/.exec(p))) {
     const id = Number(mm[1]);
