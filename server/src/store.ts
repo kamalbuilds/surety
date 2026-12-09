@@ -14,7 +14,10 @@ type State = { quotes: Record<string, Quote>; briefs: Record<string, Brief>; job
 
 const DIR = SERVER_DIR + 'data/';
 const FILE = DIR + 'state.json';
-let state: State = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { quotes: {}, briefs: {}, jobs: {} };
+/** A host with an ephemeral disk starts from the committed snapshot of earlier jobs. */
+const SEED = SERVER_DIR + 'seed/state.json';
+const start = existsSync(FILE) ? FILE : existsSync(SEED) ? SEED : null;
+let state: State = start ? JSON.parse(readFileSync(start, 'utf8')) : { quotes: {}, briefs: {}, jobs: {} };
 
 function save() {
   mkdirSync(DIR, { recursive: true });

@@ -9,7 +9,10 @@ import { quotes, briefs, jobs, type JobMeta, type TimelineEntry, type Quote } fr
 import { buildBuyerClient, fetchWithPayment, QUOTE_FEE_MICRO_CCD } from './x402.ts';
 import * as sdk from '@concordium/web-sdk';
 
-export const BASE = () => process.env.SURETY_PUBLIC_URL ?? `http://127.0.0.1:${PORT}`;
+/** Public origin, shown in terms and links. */
+export const BASE = () => process.env.SURETY_PUBLIC_URL ?? process.env.RENDER_EXTERNAL_URL ?? `http://127.0.0.1:${PORT}`;
+/** The agents call this process directly, never through the public proxy. */
+const LOCAL = () => `http://127.0.0.1:${PORT}`;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const DELIVER_WINDOW_MS = 20 * 60_000;
 
@@ -24,7 +27,7 @@ export const entryFrom = (step: string, actor: string, s: Settled, detail?: unkn
 
 /** Every agent transaction goes to the sponsor service: the agent signs, the sponsor pays the fee. */
 export async function submitViaSponsor(signed: { json: unknown }): Promise<Settled> {
-  const r = await fetch(`${BASE()}/api/sponsor`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ signed: signed.json }) });
+  const r = await fetch(`${LOCAL()}/api/sponsor`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ signed: signed.json }) });
   const body: any = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`sponsor refused (${r.status}): ${body.error ?? 'unknown'}`);
   return body as Settled;
@@ -168,7 +171,7 @@ async function buyerRun(opts: RunOptions, run: Run, step: (l: string, d?: unknow
   const { d, buyer: buyerAgent } = requireAgents();
   const fault: Fault = opts.scenario === 'bad' ? (opts.fault ?? 'wrong_subject') : null;
 
-  const card: any = await (await fetch(`${BASE()}/api/seller/card`)).json();
+  const card: any = await (await fetch(`${LOCAL()}/api/seller/card`)).json();
   step('seller_discovered', { agent_id: card.agent_id, account: card.account, registry_status: card.registry_entry?.status });
 
   const spec: Spec = { subject_agent_id: opts.subject_agent_id ?? 1565, required_fields: DEFAULT_REQUIRED, min_block_height: await currentHeight(), price: opts.price_micro_ccd ?? '1000000' };
@@ -177,7 +180,7 @@ async function buyerRun(opts: RunOptions, run: Run, step: (l: string, d?: unknow
   if (fault) sellerFaults.set(sh, fault);
 
   const client = buildBuyerClient('buyer');
-  const { res, payment, required } = await fetchWithPayment(client, `${BASE()}/api/seller/quote`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(spec) });
+  const { res, payment, required } = await fetchWithPayment(client, `${LOCAL()}/api/seller/quote`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(spec) });
   if (!payment) throw new Error(`quote not paid: HTTP ${res.status} ${await res.text()}`);
   step('x402_402_received', { accepts: (required as any)?.accepts?.map((a: any) => ({ scheme: a.scheme, network: a.network, amount: a.amount, payTo: a.payTo, feePayer: a.extra?.feePayer })) });
   step('x402_quote_paid', payment);
@@ -203,7 +206,7 @@ async function buyerRun(opts: RunOptions, run: Run, step: (l: string, d?: unknow
   if (delivered.status !== 'Delivered' || !delivered.delivery_hash) throw new Error(`job ${job.job_id} ended ${delivered.status} without a delivery`);
   step('delivery_seen_on_chain', { delivery_hash: delivered.delivery_hash });
 
-  const brief: Brief = await (await fetch(`${BASE()}/api/seller/briefs/${delivered.delivery_hash}`)).json();
+  const brief: Brief = await (await fetch(`${LOCAL()}/api/seller/briefs/${delivered.delivery_hash}`)).json();
   const report: Report = verifyBrief(spec, brief, delivered.delivery_hash, await observeChain(brief));
   const evidence = reportHash(report);
   jobs.upsert(job.job_id, () => metaFor(job.job_id, q, opts.scenario), (j) => { j.brief = brief; j.brief_hash = delivered.delivery_hash; j.report = report; j.evidence_hash = evidence; });

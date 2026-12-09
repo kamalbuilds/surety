@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: surety
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: cd web && npm ci --include=dev && npm run build && cd ../server && npm ci
+    startCommand: cd server && node --experimental-strip-types src/index.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.2
+      - key: SURETY_TRUST_PROXY
+        value: "1"
+      - key: SURETY_BUYER_ADDRESS
+        sync: false
+      - key: SURETY_BUYER_KEY
+        sync: false
+      - key: SURETY_SELLER_ADDRESS
+        sync: false
+      - key: SURETY_SELLER_KEY
+        sync: false
+      - key: SURETY_ARBITER_ADDRESS
+        sync: false
+      - key: SURETY_ARBITER_KEY
+        sync: false
+      - key: SURETY_SPONSOR_ADDRESS
+        sync: false
+      - key: SURETY_SPONSOR_KEY
+        sync: false
+      - key: SURETY_ARBITER_TOKEN
+        sync: false
