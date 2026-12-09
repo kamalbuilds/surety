@@ -1,0 +1,143 @@
+{
+ "job_id": 22,
+ "contract": "13367,0",
+ "ruling_hash_onchain": "463f081b91e65b0ed5807f378c57d529c03d394aa2e7977f803a5b653336aace",
+ "decide_tx": "1601fe716d2ce8199771a877c6e60233893f83f9d2336bea13ebbab60d0b3cb5",
+ "ruling": {
+  "job_id": 22,
+  "outcome": "Refund",
+  "note": "wrong subject delivered, mechanical report failed",
+  "mode": "manual",
+  "evidence_hash": "1bcd78b84d89b250140cdcc651519028499c8ee3d941a684144343816a1505e7",
+  "verification_ok": false,
+  "decided_at": "2026-12-09T19:26:41.425Z",
+  "proof": {
+   "scheme": "concordium-verify-and-access-v1",
+   "resource_id": "8982e86c2f38900d9976da3289da4e1f916a400b09ea81e74430e736cfd2e436",
+   "connection_id": "8bd8267e-1edf-4787-9841-94b604a3cedb",
+   "vra_tx": "cfde269cdb493c1e8451b0e4337c93f45c3fc90961e2904c706d89eaa3f1aec1",
+   "vaa_tx": "2b54d3cc8a43847363c54532e6a31de5119364adf8b2e5fac4362b3760bf0141",
+   "credential_id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+   "credential_type": "account",
+   "issuer": "did:ccd:testnet:idp:0",
+   "statement": "age 18 or over",
+   "verified_at": "2026-12-09T19:26:59.434Z",
+   "request": {
+    "type": "ConcordiumVerificationRequestV1",
+    "context": {
+     "type": "ConcordiumUnfilledContextInformationV1",
+     "given": [
+      {
+       "label": "Nonce",
+       "context": "0162cfc4350c3f9d64c0d04cb5332fcbfb5cf3cbdc1adaef62ce95d9590156d0"
+      },
+      {
+       "label": "ConnectionID",
+       "context": "8bd8267e-1edf-4787-9841-94b604a3cedb"
+      },
+      {
+       "label": "ResourceID",
+       "context": "8982e86c2f38900d9976da3289da4e1f916a400b09ea81e74430e736cfd2e436"
+      },
+      {
+       "label": "ContextString",
+       "context": "Surety arbiter ruling on job 22: Refund (manual). Ruling digest 8982e86c2f38900d. Evidence hash 1bcd78b84d89b250."
+      }
+     ],
+     "requested": [
+      "BlockHash"
+     ]
+    },
+    "subjectClaims": [
+     {
+      "type": "identity",
+      "source": [
+       "accountCredential",
+       "identityCredential"
+      ],
+      "statements": [
+       {
+        "type": "AttributeInRange",
+        "attributeTag": "dob",
+        "lower": "18000101",
+        "upper": "20081211"
+       }
+      ],
+      "issuers": [
+       "did:ccd:testnet:idp:0",
+       "did:ccd:testnet:idp:1",
+       "did:ccd:testnet:idp:3",
+       "did:ccd:testnet:idp:4",
+       "did:ccd:testnet:idp:5"
+      ]
+     }
+    ],
+    "transactionRef": "cfde269cdb493c1e8451b0e4337c93f45c3fc90961e2904c706d89eaa3f1aec1"
+   },
+   "presentation": {
+    "type": [
+     "VerifiablePresentation",
+     "ConcordiumVerifiablePresentationV1"
+    ],
+    "presentationContext": {
+     "type": "ConcordiumContextInformationV1",
+     "given": [
+      {
+       "label": "Nonce",
+       "context": "0162cfc4350c3f9d64c0d04cb5332fcbfb5cf3cbdc1adaef62ce95d9590156d0"
+      },
+      {
+       "label": "ConnectionID",
+       "context": "8bd8267e-1edf-4787-9841-94b604a3cedb"
+      },
+      {
+       "label": "ResourceID",
+       "context": "8982e86c2f38900d9976da3289da4e1f916a400b09ea81e74430e736cfd2e436"
+      },
+      {
+       "label": "ContextString",
+       "context": "Surety arbiter ruling on job 22: Refund (manual). Ruling digest 8982e86c2f38900d. Evidence hash 1bcd78b84d89b250."
+      }
+     ],
+     "requested": [
+      {
+       "label": "BlockHash",
+       "context": "69eaa5162d34c33a7f7056201681dc71cff706a1f43877b4aa93583d645ab11d"
+      }
+     ]
+    },
+    "verifiableCredential": [
+     {
+      "type": [
+       "VerifiableCredential",
+       "ConcordiumVerifiableCredentialV1",
+       "ConcordiumAccountBasedCredential"
+      ],
+      "credentialSubject": {
+       "id": "did:ccd:testnet:cred:a06ac4de4bbc333e4ec3de2892c4f206579f771f49f955463b99b04ab4fbbb860784c2335afc8316cd686e956dff8605",
+       "statement": [
+        {
+         "type": "AttributeInRange",
+         "attributeTag": "dob",
+         "lower": "18000101",
+         "upper": "20081211"
+        }
+       ]
+      },
+      "issuer": "did:ccd:testnet:idp:0",
+      "proof": {
+       "created": "2026-12-09T19:26:54.226Z",
+       "proofValue": "000000000000000102a7b7b5e8f0874781da0ecef581b7fd375ed291bd65110199b29477496f1f6cbaddaee187e92e24b194133c14392724de977c8b1768d65f23a2cc486ff0ffe35a1ad16c899d81568b68b6a682bf1a130114895c1d30d8c31bf208fd20357b82c78a7da07da06d3964216054f0bf368eb6a29d2c56c4c68cbca3c1dc7f25741328a86967eb9e99e4be20916e226c945358aa94cc5cfc153e054f773aba588d481344a130236032ec614997ab957d16bc5dde1675250688b900fea820ee2da804935ff348aedf8f86c271656b03dec757ce5d5647c6e5e1ac97567dd09dca22931e2334b8cd8b4cf70691e82ea10c77ec18b9e6cf4d04c85d43440e41092557dc410810ad7830060ac31484afbf47112eaa14aa1e536532fa2d4819a47f2a08a8080000000781092bb818aebd69aeeeb9a066b0a7208d3387714d4e7ea57d0795139eafb2b278911c67a2921e212cf5a26cfb46b20695277a787019b89a86593890227c40a1bd79edf77062310b7ebceee0c385c7faa0b011c71e7b5be8568d5c74771df4ebb4983d5e54c687e9f2bf5bcf044b7e4998068369f75b03a5294301e580cef1fca0cfaa1db4417717631c9b1d7736bdbeae2f1cc9ef01be24431aa8ef5ca25bf35ba029e27ef86418842aac4edd7712b86cc10dcab8f21b77b48e4dd4fa0d55c4888fc916f9ad7346363d8e0cb0dd5810140aedb0975bd4c2231132b3fcba680ae4f80023fe47b4b7569634b2968dbc34b0ff027fb7f6904502b78e4cf8813f4e55c9607e0b9f1d9ce585d0fa474813fccd94a62baef565baa1b72186608765789049f7969c7f7735b0921ef15b079a6dd71c223033311ae3d610b4b41cae390471847ec039e1763831971718aa1aebef93adc8a2ae295b49356386aa10e9de53dc688e8ff0670f9e69eab2516c750a605a05ed98e67103a15486ca2cc2da59eb942a0c4c701b0c631aadd6b847a266154344e5d58fc311479b4d10657f1e3183898fbd78ef9115632395ffc15b6d8d10855d3e94ba756d4f16ef386bef076f97bfdd9feb20a9480fa7f95470de59fa6dcb89a24739b4182c39cbd210db4bc0c58d2ad73c9cc7a426c224e0f39fb0546052957df64b32b7aa4e67b0c995263e273905f6e438fd5abe07dffa09779d4285a3c4b5f7e8fa55c39f1cacda3e778ca0619d09e8f9cb569f3669fbfe033ed2a598fe6fcee895641a0b010976765ffe89892f68ecd2b5e3b80798a3665afbe770eebc82b287ab081f02aa7e8ad5f0febdb3baf742b9f096392cd185f6871e74dab2e9e7130cddf68b432525649b80b8addac41dbbdd4d332c56f44d9dfa9907d968747cb6f5df7ce1c671bd78d1960ad555707daf2a6d23918848ce60a618dc3eb9b30dc72fe46dec970de93cd873aa9a33230f8e96cbd740136e714e7a0c85b83f5cf13eece978ce32c8df0de5b1e34f",
+       "type": "ConcordiumZKProofV4"
+      }
+     }
+    ],
+    "proof": {
+     "created": "2026-12-09T19:26:54.226Z",
+     "proofValue": "",
+     "type": "ConcordiumWeakLinkingProofV1"
+    }
+   }
+  }
+ }
+}

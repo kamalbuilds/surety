@@ -12,6 +12,7 @@ import { HttpError, requireArbiter, arbiterAuthorized, admitRun, clientIp } from
 import { sponsorSigned } from './sponsor.ts';
 import { startKeeper } from './keeper.ts';
 import { handleMcp } from './mcp.ts';
+import { openRulingRequest, decideWithProof, verifyStoredRuling, arbiterProofConfig } from './arbiter-proof.ts';
 const WEB = ROOT + 'web/dist';
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.map': 'application/json', '.txt': 'text/plain' };
 
@@ -112,10 +113,19 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   if (m === 'POST' && (mm = /^\/api\/jobs\/(\d+)\/decide$/.exec(p))) {
     requireArbiter(req);
     const b = parseJson(await readBody(req));
-    if (b.outcome !== 'Release' && b.outcome !== 'Refund') throw new HttpError(400, "outcome must be 'Release' or 'Refund'");
-    try { return send(res, 200, await arbiterDecide(Number(mm[1]), b.outcome, String(b.note ?? ''), 'manual')); }
+    if (typeof b.request_id !== 'string' || !b.presentation) throw new HttpError(400, 'decide needs request_id and presentation: a Concordium ID proof of the ruling (POST /api/jobs/:id/ruling-request first)');
+    try { return send(res, 200, await decideWithProof(Number(mm[1]), b.request_id, b.presentation)); }
     catch (e: any) { throw e.status ? new HttpError(e.status, e.message) : new HttpError(422, e.message); }
   }
+  if (m === 'POST' && (mm = /^\/api\/jobs\/(\d+)\/ruling-request$/.exec(p))) {
+    requireArbiter(req);
+    const b = parseJson(await readBody(req));
+    if (b.outcome !== 'Release' && b.outcome !== 'Refund') throw new HttpError(400, "outcome must be 'Release' or 'Refund'");
+    try { return send(res, 200, await openRulingRequest(Number(mm[1]), b.outcome, String(b.note ?? ''))); }
+    catch (e: any) { throw e.status ? new HttpError(e.status, e.message) : new HttpError(422, e.message); }
+  }
+  if (m === 'GET' && (mm = /^\/api\/jobs\/(\d+)\/ruling-proof$/.exec(p))) return send(res, 200, await verifyStoredRuling(Number(mm[1])));
+  if (m === 'GET' && p === '/api/arbiter/config') return send(res, 200, arbiterProofConfig());
   if (m === 'GET' && (mm = /^\/api\/agents\/(\d+)\/reputation$/.exec(p))) {
     const id = Number(mm[1]);
     const bi = await grpc.getBlockInfo();

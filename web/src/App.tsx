@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError, Health, Job, JobDetail, Phase, Reputation, Report, Run, ccd, fmt, get, phaseOf, post, short } from './api';
 import { Seal } from './Seal';
 import { Rerun as RerunResult, rerun } from './rerun';
+import { ArbiterPanel, RulingChip, RulingProof } from './ArbiterProof';
 
 const WORDS: Record<Phase, [string, string]> = {
   open: ['Sealed', 'CCD is locked in the contract. Waiting for the seller to deliver.'],
@@ -190,6 +191,7 @@ function JobView({ d, reload }: { d: JobDetail; reload: () => void }) {
           <p className="amt">{ccd(j.amount_micro_ccd)} <small>CCD in escrow</small></p>
           <p className="parties mono">buyer agent {j.buyer_agent_id} → seller agent {j.seller_agent_id}</p>
           {d.ruling && <p className="parties mono">ruling: {d.ruling.outcome} ({d.ruling.mode})</p>}
+          <RulingChip ruling={d.ruling} />
         </div>
       </div>
 
@@ -209,7 +211,8 @@ function JobView({ d, reload }: { d: JobDetail; reload: () => void }) {
 
       {d.verification && <Diff r={d.verification} evidence={d.evidence_hash} />}
       {(ph === 'contested' || d.verification) && <Rerun d={d} />}
-      {ph === 'contested' && <Arbiter id={j.job_id} done={reload} />}
+      {d.ruling && <RulingProof d={d} />}
+      {ph === 'contested' && <ArbiterPanel id={j.job_id} done={reload} />}
 
       <details className="raw">
         <summary>Spec and delivered brief</summary>
@@ -234,34 +237,6 @@ function Diff({ r, evidence }: { r: Report; evidence: string | null }) {
         </div>
       ))}
       {evidence && <p className="src">evidence hash on chain <span className="mono">{evidence}</span></p>}
-    </section>
-  );
-}
-
-function Arbiter({ id, done }: { id: number; done: () => void }) {
-  const [armed, setArmed] = useState<'Release' | 'Refund' | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useErr();
-  async function go(outcome: 'Release' | 'Refund') {
-    setBusy(true);
-    try { await post('/api/jobs/' + id + '/decide', { outcome }); setErr(null); done(); }
-    catch (e) { setErr(e as Error); }
-    setBusy(false); setArmed(null);
-  }
-  return (
-    <section className="arb">
-      <h2 className="lbl">Arbiter</h2>
-      <p>The seal breaks only by ruling. Each button submits a <span className="mono">decide</span> transaction.</p>
-      <div className="arbbtn">
-        {(['Release', 'Refund'] as const).map((o) =>
-          armed === o ? (
-            <button key={o} className={'btn ' + (o === 'Refund' ? 'danger' : 'primary')} disabled={busy} onClick={() => go(o)}>{busy ? 'Submitting…' : 'Confirm ' + o}</button>
-          ) : (
-            <button key={o} className="btn ghost" disabled={busy} onClick={() => setArmed(o)}>{o === 'Release' ? 'Release to seller' : 'Refund to buyer'}</button>
-          ),
-        )}
-      </div>
-      {err && <ErrorBox title="Decision failed" err={err} />}
     </section>
   );
 }

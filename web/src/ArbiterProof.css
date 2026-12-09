@@ -1,0 +1,12 @@
+.arbform{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.arbform label{display:grid;gap:4px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.arbform label.wide{grid-column:1/-1}
+.arbform input,.arbform select{font:14px var(--sans);padding:9px 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);text-transform:none;letter-spacing:0}
+.arbreq{display:grid;gap:10px}
+.consent{margin:0;font:600 17px/1.35 var(--serif)}
+.qrbox{display:grid;gap:10px;justify-items:start;margin:14px 0}
+.qrbox img{border:2px solid var(--ink);background:#fff}
+.human{color:var(--ok)}
+.rproof .hrow{grid-template-columns:minmax(180px,1fr) 3fr}
+.rproof .wide2{word-break:break-all}
+@media(max-width:900px){.arbform{grid-template-columns:1fr}.rproof .hrow{grid-template-columns:1fr}}

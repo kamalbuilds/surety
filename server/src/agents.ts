@@ -122,14 +122,16 @@ export function metaFor(jobId: number, q: Quote, scenario: string | null = null)
 
 // ---------------------------------------------------------------- arbiter
 
-export type Ruling = { job_id: number; outcome: 'Release' | 'Refund'; note: string; mode: 'auto' | 'manual'; evidence_hash: string | null; verification_ok: boolean | null; decided_at: string };
+export type Ruling = { job_id: number; outcome: 'Release' | 'Refund'; note: string; mode: 'auto' | 'manual'; evidence_hash: string | null; verification_ok: boolean | null; decided_at: string; proof?: unknown };
 
-export async function arbiterDecide(jobId: number, outcome: 'Release' | 'Refund', note: string, mode: 'auto' | 'manual') {
+/** A manual ruling is only submitted with a Concordium ID proof bound to its draft (server/src/arbiter-proof.ts). */
+export async function arbiterDecide(jobId: number, outcome: 'Release' | 'Refund', note: string, mode: 'auto' | 'manual', human?: { draft: Ruling; proof: unknown }) {
+  if (mode === 'manual' && !human) throw Object.assign(new Error('a manual ruling needs a Concordium ID verified-human proof bound to the ruling'), { status: 403 });
   const job = await getJob(jobId);
   if (!job) throw Object.assign(new Error(`job ${jobId} not found`), { status: 404 });
   if (job.status !== 'Contested') throw Object.assign(new Error(`job ${jobId} is ${job.status}, only Contested jobs can be decided`), { status: 409 });
   const meta = jobs.get(jobId);
-  const ruling: Ruling = { job_id: jobId, outcome, note, mode, evidence_hash: job.evidence_hash, verification_ok: meta?.report?.ok ?? null, decided_at: new Date().toISOString() };
+  const ruling: Ruling = human ? { ...human.draft, proof: human.proof } : { job_id: jobId, outcome, note, mode, evidence_hash: job.evidence_hash, verification_ok: meta?.report?.ok ?? null, decided_at: new Date().toISOString() };
   const rh = hashOf(ruling);
   const signed = await signSponsoredUpdate('arbiter', 'decide', { job_id: jobId, outcome: { [outcome]: [] }, ruling_hash: hexToBytes(rh) });
   const s = await submitViaSponsor(signed);
