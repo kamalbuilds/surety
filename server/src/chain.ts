@@ -131,7 +131,7 @@ export async function signSponsoredUpdate(role: Role, entrypoint: string, params
   const amount = sdk.CcdAmount.fromMicroCcd(amountMicroCcd);
   const energy = await estimateEnergy(sender, addr, receiveName, message, amount);
   const nonce = await grpc.getNextAccountNonce(sender);
-  const signable = sdk.Transaction.updateContract({ amount, address: addr, receiveName, maxContractExecutionEnergy: energy, message })
+  const signable = sdk.Transaction.updateContract({ amount, address: addr, receiveName, message } as any, energy)
     .addMetadata({ sender, nonce: nonce.nonce, expiry: sdk.TransactionExpiry.fromEpochSeconds(Math.floor(Date.now() / 1000) + expirySeconds) })
     .addSponsor(addressOf('sponsor'))
     .build();
