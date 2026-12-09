@@ -20,7 +20,6 @@ const SPLIT: Record<Phase, { dx: number; rot: number; crack: boolean }> = {
   contested: { dx: 3, rot: 3, crack: true },
   released: { dx: 34, rot: 9, crack: true },
   refunded: { dx: 34, rot: 9, crack: true },
-  unknown: { dx: 0, rot: 0, crack: false },
 };
 
 export function Seal({ phase, size = 220 }: { phase: Phase; size?: number }) {

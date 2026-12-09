@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ApiError, Obj, Phase, buyerAgent, ccd, checksOf, fmt, get, jobId, phaseOf, pick, post, sellerAgent, short, stepsOf } from './api';
+import { ApiError, Health, Job, JobDetail, Phase, Reputation, Report, Run, ccd, fmt, get, phaseOf, post, short } from './api';
 import { Seal } from './Seal';
 
 const WORDS: Record<Phase, [string, string]> = {
@@ -8,78 +8,66 @@ const WORDS: Record<Phase, [string, string]> = {
   contested: ['Contested', 'Buyer filed evidence. Only the arbiter can break the seal.'],
   released: ['Released', 'Escrow paid out to the seller.'],
   refunded: ['Refunded', 'Escrow returned to the buyer.'],
-  unknown: ['Unknown', 'The server returned a state this page does not recognise.'],
 };
 
 function useErr() {
-  const [err, setErr] = useState<ApiError | Error | null>(null);
+  const [err, setErr] = useState<Error | null>(null);
   return [err, setErr] as const;
 }
 
 export function App() {
-  const [health, setHealth] = useState<Obj | null>(null);
-  const [jobs, setJobs] = useState<Obj[] | null>(null);
+  const [health, setHealth] = useState<Health | null>(null);
+  const [healthErr, setHealthErr] = useErr();
+  const [jobs, setJobs] = useState<Job[] | null>(null);
   const [err, setErr] = useErr();
-  const [sel, setSel] = useState<string | null>(null);
-  const [running, setRunning] = useState<null | { scenario: string; before: Set<string>; error?: string }>(null);
-  const [detail, setDetail] = useState<Obj | null>(null);
+  const [sel, setSel] = useState<number | null>(null);
+  const [run, setRun] = useState<Run | null>(null);
+  const [runErr, setRunErr] = useErr();
+  const [manual, setManual] = useState(false);
+  const [detail, setDetail] = useState<JobDetail | null>(null);
   const [detailErr, setDetailErr] = useErr();
+  const live = run?.status === 'running';
 
-  const loadJobs = useCallback(async () => {
-    try {
-      const r = await get<Obj[] | Obj>('/api/jobs');
-      const list = Array.isArray(r) ? r : (pick(r, 'jobs', 'items') as Obj[]);
-      if (!Array.isArray(list)) throw new Error('GET /api/jobs: expected an array or {jobs: []}');
-      setJobs(list); setErr(null);
-    } catch (e) { setErr(e as Error); }
+  const loadAll = useCallback(async () => {
+    get<Health>('/api/health').then((h) => { setHealth(h); setHealthErr(null); }).catch((e) => { setHealth(null); setHealthErr(e); });
+    get<{ jobs: Job[] }>('/api/jobs').then((r) => { setJobs(r.jobs); setErr(null); }).catch((e) => { setJobs(null); setErr(e); });
   }, []);
-  const loadHealth = useCallback(async () => {
-    try { setHealth(await get<Obj>('/api/health')); } catch { setHealth(null); }
-  }, []);
+  useEffect(() => { loadAll(); const t = setInterval(loadAll, live ? 2000 : 6000); return () => clearInterval(t); }, [loadAll, live]);
 
-  useEffect(() => {
-    loadJobs(); loadHealth();
-    const t = setInterval(() => { loadJobs(); loadHealth(); }, running ? 1500 : 5000);
-    return () => clearInterval(t);
-  }, [loadJobs, loadHealth, running]);
-
-  const loadDetail = useCallback(async (id: string) => {
-    try { setDetail(await get<Obj>('/api/jobs/' + encodeURIComponent(id))); setDetailErr(null); }
-    catch (e) { setDetailErr(e as Error); }
+  const loadDetail = useCallback(async (id: number) => {
+    try { setDetail(await get<JobDetail>('/api/jobs/' + id)); setDetailErr(null); } catch (e) { setDetailErr(e as Error); }
   }, []);
   useEffect(() => {
-    if (!sel) { setDetail(null); return; }
+    if (sel === null) { setDetail(null); return; }
     loadDetail(sel);
-    const t = setInterval(() => loadDetail(sel), running ? 1500 : 5000);
+    const t = setInterval(() => loadDetail(sel), live ? 2000 : 6000);
     return () => clearInterval(t);
-  }, [sel, loadDetail, running]);
+  }, [sel, loadDetail, live]);
+  useEffect(() => { if (sel === null && jobs?.length) setSel(jobs[jobs.length - 1].job_id); }, [jobs, sel]);
 
-  // default selection: newest job
-  useEffect(() => { if (!sel && jobs?.length) setSel(jobId(jobs[jobs.length - 1])); }, [jobs, sel]);
-
-  // during a run, follow the newest job that did not exist before
+  // poll the active run to a terminal state
   useEffect(() => {
-    if (!running || !jobs) return;
-    const fresh = jobs.find((j) => !running.before.has(jobId(j)));
-    if (fresh) setSel(jobId(fresh));
-  }, [jobs, running]);
+    if (!run || run.status !== 'running') return;
+    const t = setInterval(async () => {
+      try {
+        const r = await get<Run>('/api/runs/' + run.run_id);
+        setRun(r);
+        if (r.job_id !== null) setSel(r.job_id);
+        if (r.status !== 'running') loadAll();
+      } catch (e) { setRunErr(e as Error); }
+    }, 1000);
+    return () => clearInterval(t);
+  }, [run?.run_id, run?.status, loadAll]);
 
-  async function run(scenario: 'clean' | 'bad') {
-    if (running) return;
-    setRunning({ scenario, before: new Set((jobs ?? []).map(jobId)) });
-    try {
-      const r = await post<Obj>('/api/run', { scenario });
-      const id = pick(r, 'job_id', 'jobId', 'id') ?? pick(pick(r, 'job'), 'id', 'job_id');
-      await loadJobs();
-      if (id !== undefined) setSel(String(id));
-      setRunning(null);
-    } catch (e) {
-      setRunning((r) => (r ? { ...r, error: (e as Error).message + (e instanceof ApiError ? ' · ' + e.body : '') } : r));
-    }
+  async function start(scenario: 'clean' | 'bad') {
+    if (live) return;
+    setRunErr(null); setRun(null);
+    try { setRun(await post<Run>('/api/run', { scenario, arbiter: scenario === 'bad' && manual ? 'manual' : 'auto' })); }
+    catch (e) { setRunErr(e as Error); }
   }
 
   const sorted = jobs ? [...jobs].reverse() : null;
-  const seller = detail ? sellerAgent(detail) : jobs?.length ? sellerAgent(jobs[0]) : undefined;
+  const seller = detail?.job.seller_agent_id ?? jobs?.[0]?.seller_agent_id;
 
   return (
     <div className="shell">
@@ -88,15 +76,19 @@ export function App() {
         <p className="tag">Escrow for paid agent work on Concordium</p>
         <div className="actions">
           <span className={'health ' + (health ? 'up' : 'down')}>
-            {health ? 'server up' + (pick(health, 'block', 'height', 'block_height') ? ' · block ' + pick(health, 'block', 'height', 'block_height') : '') : 'server unreachable'}
+            {health ? `testnet · block ${health.block_height}` : 'server unreachable'}
           </span>
-          <button className="btn primary" disabled={!!running} onClick={() => run('clean')}>Run a clean job</button>
-          <button className="btn ghost" disabled={!!running} onClick={() => run('bad')}>Run a bad delivery</button>
+          <button className="btn primary" disabled={live} onClick={() => start('clean')}>Run a clean job</button>
+          <button className="btn ghost" disabled={live} onClick={() => start('bad')}>Run a bad delivery</button>
+          <label className="manual"><input type="checkbox" checked={manual} onChange={(e) => setManual(e.target.checked)} /> I rule as arbiter</label>
         </div>
       </header>
 
-      {running && <RunBanner running={running} job={detail} onDismiss={() => setRunning(null)} />}
-      {err && <ErrorBox title="Job board unavailable" err={err} />}
+      {healthErr && <ErrorBox title="Server unreachable" err={healthErr} />}
+      {health && !health.deployed && <div className="err" role="alert"><strong>Contract not deployed</strong><span className="mono">The server has no deployments.json yet, so there are no jobs to read.</span></div>}
+      {health?.contract_url && <p className="src">escrow contract <a className="mono" href={health.contract_url} target="_blank" rel="noreferrer">&lt;{health.contract!.index},{health.contract!.subindex}&gt; ↗</a></p>}
+      {(run || runErr) && <RunBanner run={run} err={runErr} onDismiss={() => { setRun(null); setRunErr(null); }} />}
+      {err && health?.deployed !== false && <ErrorBox title="Job board unavailable" err={err} />}
 
       <main className="grid">
         <aside className="ledger" aria-label="Job board">
@@ -105,46 +97,44 @@ export function App() {
           {sorted?.length === 0 && <p className="muted">No jobs on chain yet. Run one with the buttons above.</p>}
           <ul>
             {sorted?.map((j) => {
-              const id = jobId(j), ph = phaseOf(j);
+              const ph = phaseOf(j.status);
               return (
-                <li key={id}>
-                  <button className={'row ' + (id === sel ? 'on' : '')} onClick={() => setSel(id)}>
-                    <span className="rid">#{id}</span>
-                    <span className="rwho">agent {fmt(buyerAgent(j) ?? '?')} <i>→</i> {fmt(sellerAgent(j) ?? '?')}</span>
-                    <span className="ramt">{ccd(j) ?? '—'}<small> CCD</small></span>
-                    <span className={'chip ' + ph}>{WORDS[ph][0]}</span>
+                <li key={j.job_id}>
+                  <button className={'row ' + (j.job_id === sel ? 'on' : '')} onClick={() => setSel(j.job_id)}>
+                    <span className="rid">#{j.job_id}</span>
+                    <span className="rwho">agent {j.buyer_agent_id} <i>→</i> {j.seller_agent_id}</span>
+                    <span className="ramt">{ccd(j.amount_micro_ccd)}<small> CCD</small></span>
+                    <span className={'chip ' + ph}>{j.status}</span>
                   </button>
                 </li>
               );
             })}
           </ul>
-          <Reputation agent={seller} refreshKey={detail ? phaseOf(detail) + jobId(detail) : ''} />
+          <RepCard agent={seller} />
         </aside>
 
         <section className="desk">
-          {!sel && <p className="muted pad">Select a job.</p>}
+          {sel === null && <p className="muted pad">Select a job.</p>}
           {detailErr && <ErrorBox title={'Job ' + sel + ' unavailable'} err={detailErr} />}
-          {detail && <JobView job={detail} reload={() => { loadDetail(sel!); loadJobs(); }} />}
+          {detail && <JobView d={detail} reload={() => { loadDetail(detail.job.job_id); loadAll(); }} />}
         </section>
       </main>
     </div>
   );
 }
 
-function RunBanner({ running, job, onDismiss }: { running: { scenario: string; error?: string }; job: Obj | null; onDismiss: () => void }) {
-  const steps = job ? stepsOf(job) : [];
+function RunBanner({ run, err, onDismiss }: { run: Run | null; err: Error | null; onDismiss: () => void }) {
+  const bad = !!err || run?.status === 'failed';
   return (
-    <div className={'run ' + (running.error ? 'bad' : '')} role="status">
-      <strong>{running.error ? 'Run failed' : `Running ${running.scenario === 'clean' ? 'a clean job' : 'a bad delivery'}`}</strong>
-      {running.error ? (
-        <><span className="mono">{running.error}</span><button className="btn ghost sm" onClick={onDismiss}>Dismiss</button></>
-      ) : (
-        <ol className="live">
-          {steps.length === 0 && <li>waiting for the first on-chain event…</li>}
-          {steps.map((s, i) => <li key={i} className={i === steps.length - 1 ? 'now' : ''}>{s.event}</li>)}
-          <li className="pulse">next</li>
-        </ol>
-      )}
+    <div className={'run ' + (bad ? 'bad' : '')} role="status">
+      <strong>{bad ? 'Run failed' : run?.status === 'done' ? 'Run finished' : 'Running ' + (run?.scenario === 'clean' ? 'a clean job' : 'a bad delivery')}</strong>
+      {err && <span className="mono">{err.message}{err instanceof ApiError && err.body ? ' · ' + err.body : ''}</span>}
+      {run?.error && <span className="mono">{run.error}</span>}
+      <ol className="live">
+        {run?.steps.map((s, i, a) => <li key={i} className={run.status === 'running' && i === a.length - 1 ? 'now' : ''}>{s.label}</li>)}
+        {run?.status === 'running' && <li className="pulse">next</li>}
+      </ol>
+      {run?.status !== 'running' && <button className="btn ghost sm" onClick={onDismiss}>Dismiss</button>}
     </div>
   );
 }
@@ -159,109 +149,100 @@ function ErrorBox({ title, err }: { title: string; err: Error }) {
   );
 }
 
-function Reputation({ agent, refreshKey }: { agent: unknown; refreshKey: string }) {
-  const [rep, setRep] = useState<Obj | null>(null);
+const REP: [keyof Reputation, string, string][] = [
+  ['completed', 'Completed', 'ok'], ['contested', 'Contested', 'warn'], ['disputes_lost', 'Disputes lost', 'bad'],
+  ['disputes_won', 'Disputes won', 'ok'], ['undelivered', 'Undelivered', 'bad'],
+];
+function RepCard({ agent }: { agent: number | undefined }) {
+  const [rep, setRep] = useState<{ reputation: Reputation; read_at_block: number } | null>(null);
   const [err, setErr] = useErr();
-  const last = useRef('');
+  const live = useRef(0);
   useEffect(() => {
     if (agent === undefined) return;
-    const k = agent + refreshKey;
-    if (last.current === k) return;
-    last.current = k;
-    get<Obj>('/api/agents/' + agent + '/reputation').then((r) => { setRep(r); setErr(null); }).catch((e) => setErr(e));
-  }, [agent, refreshKey]);
-  const cells: [string, string, string][] = [
-    ['completed', 'Completed', 'ok'], ['contested', 'Contested', 'warn'], ['disputes_lost', 'Disputes lost', 'bad'],
-    ['disputes_won', 'Disputes won', 'ok'], ['undelivered', 'Undelivered', 'bad'],
-  ];
+    const load = () => get<typeof rep & object>('/api/agents/' + agent + '/reputation').then((r) => { setRep(r); setErr(null); }).catch(setErr);
+    load(); const t = setInterval(load, 8000); live.current++;
+    return () => clearInterval(t);
+  }, [agent]);
   return (
     <div className="rep">
       <h2 className="lbl">Seller record <span>{agent !== undefined ? 'CIS-8004 agent ' + agent : ''}</span></h2>
       {agent === undefined && <p className="muted">No seller yet.</p>}
       {err && <ErrorBox title="Reputation unavailable" err={err} />}
       {rep && (
-        <dl>
-          {cells.map(([k, label, tone]) => (
-            <div key={k} className={tone}><dt>{label}</dt><dd>{String(pick(rep, k, k.replace(/_(.)/g, (_, c) => c.toUpperCase())) ?? '—')}</dd></div>
-          ))}
-        </dl>
+        <dl>{REP.map(([k, label, tone]) => <div key={k} className={tone}><dt>{label}</dt><dd>{rep.reputation[k]}</dd></div>)}</dl>
       )}
-      <p className="src">read from the escrow contract, view_reputation</p>
+      {rep && <p className="src">escrow contract view_reputation, block {rep.read_at_block}</p>}
     </div>
   );
 }
 
-function JobView({ job, reload }: { job: Obj; reload: () => void }) {
-  const ph = phaseOf(job), [word, line] = WORDS[ph];
-  const steps = stepsOf(job), ver = checksOf(job);
-  const id = jobId(job);
-  const spec = pick(job, 'spec'), brief = pick(job, 'brief');
+function JobView({ d, reload }: { d: JobDetail; reload: () => void }) {
+  const j = d.job, ph = phaseOf(j.status), [word, line] = WORDS[ph];
   return (
     <article>
       <div className="hero">
         <Seal phase={ph} />
         <div>
-          <p className="lbl">Job #{id}</p>
+          <p className="lbl">Job #{j.job_id} <span>{j.status}</span></p>
           <h1>{word}</h1>
           <p className="lede">{line}</p>
-          <p className="amt">{ccd(job) ?? '—'} <small>CCD in escrow</small></p>
-          <p className="parties mono">buyer agent {fmt(buyerAgent(job) ?? '?')} → seller agent {fmt(sellerAgent(job) ?? '?')}</p>
+          <p className="amt">{ccd(j.amount_micro_ccd)} <small>CCD in escrow</small></p>
+          <p className="parties mono">buyer agent {j.buyer_agent_id} → seller agent {j.seller_agent_id}</p>
+          {d.ruling && <p className="parties mono">ruling: {d.ruling.outcome} ({d.ruling.mode})</p>}
         </div>
       </div>
 
-      <h2 className="lbl">Timeline <span>{steps.length} events</span></h2>
-      {steps.length === 0 && <p className="muted">The server returned no timeline for this job.</p>}
+      <h2 className="lbl">Timeline <span>{d.timeline.length} events</span></h2>
+      {d.timeline.length === 0 && <p className="muted">No off-chain timeline recorded for this job.</p>}
       <ol className="tl">
-        {steps.map((s, i) => (
+        {d.timeline.map((s, i) => (
           <li key={i}>
             <span className="dot" />
-            <span className="ev">{s.event}</span>
-            {s.at && <time>{String(s.at)}</time>}
-            {s.detail && <span className="muted">{s.detail}</span>}
-            {s.tx && <a className="tx mono" href={s.url} target="_blank" rel="noreferrer">{short(String(s.tx), 10, 8)} ↗</a>}
+            <span className="ev">{s.step.replace(/_/g, ' ')}</span>
+            <span className="muted mono">{s.actor}</span>
+            <time>{s.at.replace('T', ' ').slice(0, 19)}</time>
+            {s.tx && s.url && <a className="tx mono" href={s.url} target="_blank" rel="noreferrer">{short(s.tx)} ↗</a>}
           </li>
         ))}
       </ol>
 
-      {ver && <Diff ver={ver} />}
-      {ph === 'contested' && <Arbiter id={id} done={reload} />}
+      {d.verification && <Diff r={d.verification} evidence={d.evidence_hash} />}
+      {ph === 'contested' && <Arbiter id={j.job_id} done={reload} />}
 
-      {(spec !== undefined || brief !== undefined) && (
-        <details className="raw">
-          <summary>Spec and delivered brief</summary>
-          {spec !== undefined && <><h3 className="lbl">Spec</h3><pre>{JSON.stringify(spec, null, 2)}</pre></>}
-          {brief !== undefined && <><h3 className="lbl">Brief</h3><pre>{JSON.stringify(brief, null, 2)}</pre></>}
-        </details>
-      )}
+      <details className="raw">
+        <summary>Spec and delivered brief</summary>
+        <h3 className="lbl">Spec <span>{short(d.spec_hash)}</span></h3><pre>{JSON.stringify(d.spec, null, 2)}</pre>
+        <h3 className="lbl">Brief <span>{d.brief_hash ? short(d.brief_hash) : ''}</span></h3><pre>{JSON.stringify(d.brief, null, 2)}</pre>
+      </details>
     </article>
   );
 }
 
-function Diff({ ver }: { ver: NonNullable<ReturnType<typeof checksOf>> }) {
-  const failed = ver.checks.filter((c) => !c.ok).length;
+function Diff({ r, evidence }: { r: Report; evidence: string | null }) {
+  const failed = r.checks.filter((c) => !c.ok).length;
   return (
     <section className="diff">
-      <h2 className="lbl">Verification <span className={failed || ver.ok === false ? 'badtxt' : 'oktxt'}>{failed || ver.ok === false ? failed + ' failed' : 'all checks passed'}</span></h2>
+      <h2 className="lbl">Verification <span className={failed ? 'badtxt' : 'oktxt'}>{failed ? failed + ' failed' : 'all checks passed'}</span></h2>
       <div className="dgrid head"><span /><span>Spec required</span><span>Seller delivered</span></div>
-      {ver.checks.map((c, i) => (
-        <div key={i} className={'dgrid ' + (c.ok ? 'pass' : 'fail')}>
-          <span className="cname">{c.ok ? 'matches' : 'mismatch'} · {c.name}</span>
-          <code className="want">{c.expected === undefined ? '—' : fmt(c.expected)}</code>
-          <code className="got">{c.actual === undefined ? '—' : fmt(c.actual)}</code>
+      {r.checks.map((c) => (
+        <div key={c.id} className={'dgrid ' + (c.ok ? 'pass' : 'fail')}>
+          <span className="cname">{c.ok ? 'matches' : 'mismatch'} · {c.id.replace(/_/g, ' ')}<br /><em>{c.note}</em></span>
+          <code className="want">{fmt(c.expected)}</code>
+          <code className="got">{fmt(c.actual)}</code>
         </div>
       ))}
-      {ver.hash && <p className="src">evidence hash <span className="mono">{ver.hash}</span></p>}
+      {evidence && <p className="src">evidence hash on chain <span className="mono">{evidence}</span></p>}
     </section>
   );
 }
 
-function Arbiter({ id, done }: { id: string; done: () => void }) {
+function Arbiter({ id, done }: { id: number; done: () => void }) {
   const [armed, setArmed] = useState<'Release' | 'Refund' | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useErr();
   async function go(outcome: 'Release' | 'Refund') {
     setBusy(true);
-    try { await post('/api/jobs/' + encodeURIComponent(id) + '/decide', { outcome }); setErr(null); done(); }
+    try { await post('/api/jobs/' + id + '/decide', { outcome }); setErr(null); done(); }
     catch (e) { setErr(e as Error); }
     setBusy(false); setArmed(null);
   }

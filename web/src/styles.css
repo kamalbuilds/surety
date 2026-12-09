@@ -12,6 +12,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)
 .mark{display:flex;align-items:center;gap:10px;font:700 30px var(--serif);letter-spacing:-.02em}
 .tag{margin:0;color:var(--ink2)}
 .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.manual{font:12px var(--mono);display:flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer}
+.dgrid em{font-style:normal;font:11px var(--mono);color:var(--ink2);font-weight:400}
 .health{font:12px var(--mono);padding:4px 10px;border:1px solid var(--rule);margin-right:8px}
 .health.up::before,.health.down::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
 .health.up::before{background:var(--ok)}.health.down::before{background:var(--bad)}
