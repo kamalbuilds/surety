@@ -1,0 +1,51 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Surety Counterparty Brief Seller",
+  "description": "Seller agent: sells a counterparty brief on a Concordium testnet agent or account (registry entry, balance and age, recent transactions, read live over gRPC at a block height) and anchors its sha256 on-chain as the delivery hash. Concordium testnet.",
+  "version": "1.0.0",
+  "active": true,
+  "skills": [
+    "counterparty-brief",
+    "escrow-seller"
+  ],
+  "services": [
+    {
+      "name": "surety-escrow",
+      "endpoint": "ccd:4221332d34e1694168c2a0c0b3fd0f27:13367.0",
+      "version": "1"
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge: on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9W5Q39n6kfFTQba7G7",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3HNEXJ2eVjWM4j9iqSwiRrEahcSJfvTXm8iie8dzqKAgcFGf3a"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3HNEXJ2eVjWM4j9iqSwiRrEahcSJfvTXm8iie8dzqKAgcFGf3a",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9W5Q39n6kfFTQba7G7",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "registrations": [
+    {
+      "agentId": 2164,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

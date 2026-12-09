@@ -20,8 +20,34 @@ export const CONTRACT_NAME = 'surety_escrow';
 export const txLink = (hash: string) => `${TESTNET.explorer}/transaction/${hash}`;
 export const contractLink = (index: bigint | number | string, sub: bigint | number | string = 0) => `${TESTNET.explorer}/instance/${index}/${sub}`;
 
+const isTransient = (e: unknown) => /\b(429|502|503)\b|UNAVAILABLE|INTERNAL|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|Deadline exceeded/i.test(`${(e as { code?: string })?.code ?? ''} ${(e as Error)?.message ?? ''}`);
+
+/** The public node answers 429/502/INTERNAL now and then: promise-returning calls are retried with backoff (a resent signed item is idempotent). Pattern from PugarHuda/kuasa. */
+function withRetry<T extends object>(client: T, delays = [500, 1_000, 2_000, 4_000, 8_000, 15_000]): T {
+  return new Proxy(client, {
+    get(target, prop, receiver) {
+      const v = Reflect.get(target, prop, receiver);
+      if (typeof v !== 'function') return v;
+      return (...args: unknown[]) => {
+        const first = v.apply(target, args);
+        if (!(first instanceof Promise)) return first;
+        return (async () => {
+          let p: Promise<unknown> = first;
+          for (let i = 0; ; i++) {
+            try { return await p; } catch (e) {
+              if (i >= delays.length || !isTransient(e)) throw e;
+              await new Promise((r) => setTimeout(r, delays[i] * (0.75 + Math.random() / 2)));
+              p = v.apply(target, args);
+            }
+          }
+        })();
+      };
+    },
+  });
+}
+
 export function connect(): ConcordiumGRPCClient {
-  return new ConcordiumGRPCNodeClient(TESTNET.grpc.host, TESTNET.grpc.port, credentials.createSsl(), { timeout: 30_000 });
+  return withRetry(new ConcordiumGRPCNodeClient(TESTNET.grpc.host, TESTNET.grpc.port, credentials.createSsl(), { timeout: 30_000 }));
 }
 
 export function loadEnv(): Record<string, string> {
@@ -106,7 +132,8 @@ export class Escrow {
   }
 
   private param(entry: string, value: unknown) {
-    return sdk.serializeUpdateContractParameters(sdk.ContractName.fromStringUnchecked(CONTRACT_NAME), sdk.EntrypointName.fromStringUnchecked(entry), value, this.schema);
+    const t = sdk.getUpdateContractParameterSchema(this.schema, sdk.ContractName.fromStringUnchecked(CONTRACT_NAME), sdk.EntrypointName.fromStringUnchecked(entry));
+    return sdk.serializeTypeValue(value, t.buffer as ArrayBuffer);
   }
 
   /** Read-only call (dry run against the last finalized block): returns the decoded return value. */
@@ -133,15 +160,33 @@ export class Escrow {
     return { ...r, events: this.events(r.summary) };
   }
 
-  events(summary: sdk.BlockItemSummaryInBlock): any[] {
+  events(summary: sdk.BlockItemSummaryInBlock): DecodedEvent[] {
     const s = summary.summary as any;
-    const out: any[] = [];
+    const out: DecodedEvent[] = [];
     for (const ev of s.events ?? []) {
-      if (ev.tag !== 'Updated') continue;
-      if (ev.address.index !== this.address.index) continue;
-      for (const e of ev.events ?? []) out.push(sdk.deserializeContractEvent(e, this.schema, sdk.ContractName.fromStringUnchecked(CONTRACT_NAME)));
+      if (ev.tag !== 'Updated' || ev.address.index !== this.address.index) continue;
+      for (const e of ev.events ?? []) out.push(decodeEvent(Buffer.from(sdk.ContractEvent.toHexString(e), 'hex')));
     }
     return out;
+  }
+}
+
+export type DecodedEvent = { type: string; [k: string]: unknown };
+/** Decodes the escrow's event log entries (repr(u8) tag, then fields in declaration order). */
+export function decodeEvent(b: Buffer): DecodedEvent {
+  let o = 1;
+  const u64 = () => { const v = b.readBigUInt64LE(o); o += 8; return v; };
+  const hash = () => { const v = b.subarray(o, o + 32).toString('hex'); o += 32; return v; };
+  const acct = () => { const v = sdk.AccountAddress.toBase58(sdk.AccountAddress.fromBuffer(b.subarray(o, o + 32))); o += 32; return v; };
+  switch (b[0]) {
+    case 0: return { type: 'JobOpened', job_id: u64(), buyer_agent_id: u64(), seller_agent_id: u64(), buyer: acct(), seller: acct(), amount_micro: u64(), spec_hash: hash(), deliver_by_ms: u64() };
+    case 1: return { type: 'Delivered', job_id: u64(), delivery_hash: hash() };
+    case 2: return { type: 'Approved', job_id: u64(), to: acct(), amount_micro: u64() };
+    case 3: return { type: 'Contested', job_id: u64(), evidence_hash: hash() };
+    case 4: return { type: 'Released', job_id: u64(), to: acct(), amount_micro: u64() };
+    case 5: return { type: 'Refunded', job_id: u64(), to: acct(), amount_micro: u64() };
+    case 6: { const job_id = u64(); const outcome = b[o++] === 0 ? 'Release' : 'Refund'; return { type: 'Decided', job_id, outcome, ruling_hash: hash(), to: acct(), amount_micro: u64() }; }
+    default: throw new Error(`unknown escrow event tag ${b[0]}`);
   }
 }
 

@@ -16,8 +16,8 @@
     "sponsor": "41ttyynJ62EFQuNWyuGTqdJxAVMpRVS1LhFXXPKxnJFxvbBKDv"
   },
   "agents": {
-    "buyer_agent_id": null,
-    "seller_agent_id": null
+    "buyer_agent_id": 2163,
+    "seller_agent_id": 2164
   },
   "contestWindowMs": 300000,
   "explorer": {
@@ -27,5 +27,21 @@
   "txs": {
     "deployModule": "8b130df60bdedc21ff259896845b7242300a9896e25935ab9f2a3eeb7146168a",
     "init": "9ffae7fae275ef327c96986e81260b9050f34a242babced6fbd27a55499d6972"
+  },
+  "agentCards": {
+    "buyer": {
+      "url": "https://gist.githubusercontent.com/kamalbuilds/fd886330da63804f4ff41f97147f3c5c/raw/buyer.json",
+      "sha256": "adddc7f45532983158e4d573c4b3d64810692e6e7a1d2be9b86b4cdc6513210c",
+      "token": "JyP9W4JZDkbpq8DeaNm2g",
+      "registerTx": "db9a5664666c64e39268d8a75698f1344c2a749bad38f7a5b24ea3b973cf4a5f",
+      "badgeCheck": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9W4JZDkbpq8DeaNm2g"
+    },
+    "seller": {
+      "url": "https://gist.githubusercontent.com/kamalbuilds/e336d15bd6d56e870935f78aadf92b6a/raw/seller.json",
+      "sha256": "2bd2c5f8c2a6c25ac3118efddf9109d0b711f6731d4360e778ca6f365afde7d4",
+      "token": "JyP9W5Q39n6kfFTQba7G7",
+      "registerTx": "9724c80ccc993cf92935bc2e8aa5bbdc7dccc3d1c55f957574b1d65b3fd0e467",
+      "badgeCheck": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9W5Q39n6kfFTQba7G7"
+    }
   }
 }
