@@ -18,6 +18,12 @@ export function bearerOk(header: string | undefined, secret: string | undefined)
   return timingSafeEqual(got, want) && !!m;
 }
 
+/** True when the request carries the arbiter credential. Public callers asking for a manual ruling are downgraded to the automatic arbiter. */
+export function arbiterAuthorized(req: IncomingMessage): boolean {
+  const h = req.headers.authorization;
+  return bearerOk(Array.isArray(h) ? h[0] : h, env('SURETY_ARBITER_TOKEN'));
+}
+
 /** Gate for the arbiter endpoints: SURETY_ARBITER_TOKEN, sent as `Authorization: Bearer <token>`. */
 export function requireArbiter(req: IncomingMessage) {
   const secret = env('SURETY_ARBITER_TOKEN');

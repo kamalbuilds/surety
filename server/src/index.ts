@@ -8,7 +8,7 @@ import { jobs, briefs } from './store.ts';
 import { sellerCard, sellerAcceptQuote, sellerTick, validateSpec, arbiterDecide, startRun, runs, type Fault } from './agents.ts';
 import { buildSellerPaywall, QUOTE_ROUTE } from './x402.ts';
 import { canonical, hashOf } from './canon.ts';
-import { HttpError, requireArbiter, admitRun, clientIp } from './guard.ts';
+import { HttpError, requireArbiter, arbiterAuthorized, admitRun, clientIp } from './guard.ts';
 import { sponsorSigned } from './sponsor.ts';
 import { startKeeper } from './keeper.ts';
 import { handleMcp } from './mcp.ts';
@@ -131,7 +131,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
     if (b.price_micro_ccd !== undefined && !(typeof b.price_micro_ccd === 'string' && /^[1-9]\d{0,6}$/.test(b.price_micro_ccd) && Number(b.price_micro_ccd) <= 5_000_000)) throw new HttpError(400, 'price_micro_ccd must be a string of at most 5000000');
     if (b.subject_agent_id !== undefined && !Number.isSafeInteger(b.subject_agent_id)) throw new HttpError(400, 'subject_agent_id must be an integer');
     admitRun(clientIp(req), [...runs.values()].find((r) => r.status === 'running'));
-    const run = startRun({ settle: b.settle === 'keeper' ? 'keeper' : 'approve', scenario: b.scenario, fault: b.fault as Fault, arbiter: b.arbiter === 'manual' ? 'manual' : 'auto', subject_agent_id: b.subject_agent_id, price_micro_ccd: b.price_micro_ccd });
+    const run = startRun({ settle: b.settle === 'keeper' ? 'keeper' : 'approve', scenario: b.scenario, fault: b.fault as Fault, arbiter: b.arbiter === 'manual' && arbiterAuthorized(req) ? 'manual' : 'auto', subject_agent_id: b.subject_agent_id, price_micro_ccd: b.price_micro_ccd });
     if (url.searchParams.get('wait') === '1') {
       while (run.status === 'running') await new Promise((r) => setTimeout(r, 1000));
       return send(res, run.status === 'done' ? 200 : 500, run);
