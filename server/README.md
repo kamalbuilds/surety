@@ -74,3 +74,7 @@ The quote fee is a real x402 `exact` payment (`@x402/concordium`): the buyer sig
 ## Tests
 
 `npm test` runs the offline suite. `npm run test:live` runs the checks against the testnet node and retries transient gateway errors (502, UNAVAILABLE) while never retrying an assertion failure.
+
+## Deploy
+
+`render.yaml` is the Render blueprint: a Node 24 web service that builds `web/dist` and serves it beside the API, a free Postgres that holds job state across restarts, and secrets supplied as host environment variables. Every push to `main` deploys. `.github/workflows/keepalive.yml` calls `/api/health` every five minutes so the free instance and its keeper stay awake between visitors. `GET /api/health` reports `uptime_s` and `state_store`.
