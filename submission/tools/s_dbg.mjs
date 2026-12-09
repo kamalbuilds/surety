@@ -1,0 +1,1 @@
+export default async p=>{ await p.wait(3000); await p.ev("document.querySelectorAll('.ledger ul li button.row')[2].click()"); await p.wait(2500); p.log('ON',await p.ev("document.querySelector('.row.on')?.innerText.replace(/\\n/g,' ')")); p.log('HEAD',await p.ev("(document.querySelector('.desk').innerText.match(/JOB #\\d+[\\s\\S]{0,40}/)||[''])[0].replace(/\\n/g,' ')")); }

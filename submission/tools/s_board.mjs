@@ -1,0 +1,3 @@
+export default async p=>{
+ const row=i=>p.ev(`(()=>{const r=[...document.querySelectorAll('.ledger ul li button.row')];(r[${i}<0?r.length+${i}:${i}]).click()})()`);
+ await p.wait(1500); await row(23); await p.wait(7500); p.mark('b1'); await row(16); await p.wait(6500); p.mark('b2'); await p.ev("window.scrollTo({top:420,behavior:'smooth'})"); await p.wait(6500); p.mark('b3'); await p.ev("window.scrollTo({top:0,behavior:'smooth'})"); await p.wait(1500); await row(16); await p.wait(7000); p.mark('b4'); await p.ev("window.scrollTo({top:420,behavior:'smooth'})"); await p.wait(4500); p.mark('b5'); }

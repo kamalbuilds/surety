@@ -1,0 +1,1 @@
+export default async p=>{ p.log(await p.ev('document.title')); await p.wait(3000); p.log(await p.ev('document.body.innerText.slice(0,300)')); }

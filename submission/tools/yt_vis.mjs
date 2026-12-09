@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+const [,, vid, step='open'] = process.argv;
+const base='http://127.0.0.1:9396';
+const t = await (await fetch(base+'/json/new?'+encodeURIComponent('about:blank'),{method:'PUT'})).json();
+const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
+let id=0; const pend=new Map(); ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id)}};
+const send=(method,params={})=>new Promise((res,rej)=>{const i=++id;pend.set(i,m=>m.error?rej(new Error(JSON.stringify(m.error))):res(m.result));ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async(e)=>{const r=await send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});return r.result?.value};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shot=async n=>{const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/ytv_'+n+'.png',Buffer.from(r.data,'base64'))};
+await send('Page.enable'); await send('Runtime.enable');
+await send('Emulation.setDeviceMetricsOverride',{width:1400,height:788,deviceScaleFactor:1,mobile:false});
+await send('Emulation.setFocusEmulationEnabled',{enabled:true});
+await send('Page.navigate',{url:'https://studio.youtube.com/video/'+vid+'/edit'}); await sleep(7000);
+await shot('a');
+console.log(await ev("(()=>{const e=document.querySelector('ytcp-video-metadata-visibility #select-icon, #privacy-icon, ytcp-icon-button#select-icon');return e?e.outerHTML.slice(0,200):'none'})()"));
+console.log(await ev("[...document.querySelectorAll('ytcp-video-metadata-visibility, ytcp-video-visibility-select')].map(e=>e.tagName+':'+e.innerText.slice(0,80)).join(' | ')"));
+await fetch(base+'/json/close/'+t.id); process.exit(0);

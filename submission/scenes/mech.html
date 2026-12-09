@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><style>html{zoom:1.25}
+*{box-sizing:border-box;margin:0}
+body{width:1400px;height:788px;overflow:hidden;background:#e9e1cc;font-family:'Iowan Old Style',Georgia,serif;color:#1c1a17;position:relative;
+ background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 52px)}
+.mono{font-family:'SF Mono',Menlo,monospace}
+.card{position:absolute;border:2px solid #1c1a17;background:#f3edda;padding:18px 20px}
+.card h3{font-size:15px;letter-spacing:.14em;font-family:'SF Mono',Menlo,monospace;font-weight:600}
+.card .id{font-size:60px;font-weight:700;line-height:1.1;margin-top:6px}
+.badge{display:inline-block;margin-top:8px;font:600 14px 'SF Mono',Menlo,monospace;color:#2f6b4f;border:1.5px solid #2f6b4f;padding:3px 8px}
+.coin{position:absolute;width:76px;height:76px;border-radius:50%;background:#c79a2b;border:3px solid #7a5a10;display:flex;align-items:center;justify-content:center;font:700 19px 'SF Mono',Menlo,monospace;color:#3b2a05;transition:all 1.4s cubic-bezier(.6,0,.2,1);z-index:5}
+.doc{position:absolute;width:150px;padding:10px;background:#fff;border:2px solid #1c1a17;font:600 13px 'SF Mono',Menlo,monospace;transition:all 1.4s cubic-bezier(.6,0,.2,1);opacity:0;z-index:4}
+.vault{position:absolute;left:520px;top:200px;width:360px;height:300px;border:3px solid #1c1a17;background:#f3edda}
+.vault .t{position:absolute;top:-34px;left:0;font:600 15px 'SF Mono',Menlo,monospace;letter-spacing:.1em}
+.seal{position:absolute;left:150px;top:90px;width:60px;height:60px;border-radius:50%;background:#8f2d1f;transition:all .8s;box-shadow:0 0 0 6px rgba(143,45,31,.25)}
+.state{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:700 44px Georgia,serif;transition:color .4s}
+.fn{position:absolute;left:0;right:0;top:34px;text-align:center;font:600 24px 'SF Mono',Menlo,monospace;letter-spacing:.04em}
+.fn span{background:#1c1a17;color:#f3edda;padding:6px 16px;display:inline-block;min-width:260px;transition:background .3s}
+.chip{position:absolute;font:700 20px 'SF Mono',Menlo,monospace;padding:8px 14px;border:2px solid;opacity:0;transition:opacity .5s}
+.ok{color:#2f6b4f;border-color:#2f6b4f;background:#e4eedd}
+.no{color:#a3281a;border-color:#a3281a;background:#f6dcd6}
+.rep{position:absolute;font:600 17px 'SF Mono',Menlo,monospace}
+.rep b{font-size:34px;display:block}
+.sub{position:absolute;left:0;right:0;bottom:34px;text-align:center;font:500 26px Georgia,serif;color:#3b352c}
+.sub{display:none!important}</style><body>
+<div class="fn mono"><span id="fn">&nbsp;</span></div>
+<div class="card" style="left:60px;top:230px;width:300px"><h3>BUYER AGENT</h3><div class="id">#2163</div><div class="badge">✔ Verified by Concordium</div></div>
+<div class="card" style="left:1040px;top:230px;width:300px"><h3>SELLER AGENT</h3><div class="id">#2164</div><div class="badge">✔ Verified by Concordium</div></div>
+<div class="vault"><div class="t">ESCROW CONTRACT &lt;13367,0&gt;</div><div class="seal" id="seal"></div><div class="state" id="state">OPEN</div></div>
+<div class="card" id="arb" style="left:540px;top:560px;width:320px;padding:12px 20px;opacity:0;transition:opacity .5s"><h3>ARBITER · a human referee</h3></div>
+<div class="coin" id="coin" style="left:150px;top:420px">1 CCD</div>
+<div class="doc" id="doc" style="left:1090px;top:400px"><div id="docT">brief</div><div id="docH" style="margin-top:6px;color:#8f2d1f">fingerprint d2a9c9…</div></div>
+<div class="chip ok" id="chk" style="left:560px;top:96px">✔ subject, height, fingerprint match</div>
+<div class="chip no" id="chkno" style="left:500px;top:96px">✘ brief is about agent 1566, ordered 1565</div>
+<div class="chip no" id="ev" style="left:560px;top:520px;font-size:16px">evidence fingerprint filed</div>
+<div class="rep" id="rep" style="left:1040px;top:470px;opacity:0;transition:opacity .6s">seller record<br>disputes lost <b id="lost" style="color:#a3281a">+1</b></div>
+<div class="sub" id="sub">&nbsp;</div>
+<script>
+const $=i=>document.getElementById(i);
+const at=(s,f)=>setTimeout(f,(s+2.8)*1000);
+function fn(t){$('fn').textContent=t}
+function sub(t){$('sub').textContent=t}
+function reset(){ $('coin').style.cssText='left:150px;top:420px;opacity:1'; $('doc').style.opacity=0;$('doc').style.left='1090px';$('doc').style.top='400px';
+ $('chk').style.opacity=0;$('chkno').style.opacity=0;$('ev').style.opacity=0;$('arb').style.opacity=0;$('rep').style.opacity=0;
+ $('state').textContent='OPEN';$('state').style.color='#1c1a17';$('seal').style.background='#8f2d1f';fn('');sub('The buyer holds 1 CCD')}
+reset();
+// pass 1: clean
+at(1.5,()=>{fn('open_job');sub('The buyer locks 1 CCD in the contract');$('coin').style.left='640px';$('coin').style.top='330px';});
+at(3.2,()=>{$('state').textContent='SEALED'});
+at(4.2,()=>{fn('deliver');sub('The seller delivers; the contract stores the fingerprint');$('doc').style.opacity=1;$('doc').style.left='710px';$('doc').style.top='260px'});
+at(5.8,()=>{$('state').textContent='DELIVERED';$('doc').style.opacity=0});
+at(6.4,()=>{fn('check');sub('The buyer checks the brief against the order');$('chk').style.opacity=1});
+at(8,()=>{fn('approve');sub('Work checks out: the seller is paid');$('coin').style.left='1130px';$('coin').style.top='440px';$('chk').style.opacity=0});
+at(9.5,()=>{$('state').textContent='RELEASED';$('state').style.color='#2f6b4f';$('seal').style.background='#2f6b4f'});
+at(12,()=>reset());
+// pass 2: bad
+at(13.2,()=>{fn('open_job');sub('Same box, a different seller day');$('coin').style.left='640px';$('coin').style.top='330px';});
+at(14.8,()=>{$('state').textContent='SEALED'});
+at(15.6,()=>{fn('deliver');sub('This brief is about the wrong agent');$('doc').style.opacity=1;$('docT').textContent='brief (agent 1566)';$('doc').style.left='710px';$('doc').style.top='260px'});
+at(17.2,()=>{$('state').textContent='DELIVERED';$('doc').style.opacity=0});
+at(17.8,()=>{fn('check');sub('The buyer\'s check fails');$('chkno').style.opacity=1});
+at(19.4,()=>{fn('contest');sub('It contests and files its report as evidence');$('ev').style.opacity=1;$('arb').style.opacity=1;$('state').textContent='CONTESTED';$('state').style.color='#a3281a'});
+at(21.4,()=>{fn('decide: Refund');sub('The arbiter rules: the buyer gets its CCD back');$('coin').style.left='150px';$('coin').style.top='420px';$('chkno').style.opacity=0;$('ev').style.opacity=0});
+at(22.9,()=>{$('state').textContent='REFUNDED';$('rep').style.opacity=1;sub('And the seller\'s record, on chain, shows it')});
+</script>

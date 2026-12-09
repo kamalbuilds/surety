@@ -1,0 +1,1 @@
+export default async p=>{ await p.wait(+(process.env.HOLD||24)*1000); }
