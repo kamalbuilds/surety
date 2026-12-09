@@ -40,6 +40,9 @@ async function verifyJob(job: Job, spec: Spec | null): Promise<{ report: Report;
   return { report, evidence_hash, brief };
 }
 
+/** Settlement transactions we built for a caller, so the finalized submit can be recorded on the job timeline. */
+const pendingSteps = new Map<string, { step: string; job_id: number; detail?: unknown }>();
+
 async function unsignedFor(account: string, entrypoint: string, params: unknown, amount = 0n) {
   const signable = await buildSponsoredUpdate(account, entrypoint, params, amount, 600);
   const d = requireDeployments();
@@ -98,6 +101,9 @@ function buildServer(): McpServer {
   }, guarded(async (a) => {
     const settled = await sponsorSigned(a.signed_transaction, a.agent_id);
     const out: any = { ...settled };
+    const ep = String(a.signed_transaction?.payload?.receiveName ?? '').split('.')[1];
+    const pend = pendingSteps.get(`${settled.sender}:${ep}`);
+    if (pend && jobs.get(pend.job_id)) { record(pend.job_id, entryFrom(pend.step, 'buyer', settled, { via: 'mcp', ...(pend.detail as object) })); pendingSteps.delete(`${settled.sender}:${ep}`); out.job_id = pend.job_id; }
     if (a.signed_transaction?.payload?.receiveName?.endsWith('.open_job')) {
       const job = (await listJobs()).find((j) => j.buyer === settled.sender);
       if (job) {
@@ -150,6 +156,7 @@ function buildServer(): McpServer {
     if (!job) throw new Error(`job ${job_id} not found`);
     if (job.buyer !== buyer_account) throw new Error('buyer_account is not the buyer of this job');
     if (job.status !== 'Delivered') throw new Error(`job is ${job.status}, only Delivered jobs can be approved`);
+    pendingSteps.set(`${buyer_account}:approve`, { step: 'approved', job_id });
     return { ...(await unsignedFor(buyer_account, 'approve', job_id)), submit_with: { tool: 'surety_submit_signed', agent_id: job.buyer_agent_id } };
   }));
 
@@ -165,6 +172,7 @@ function buildServer(): McpServer {
     if (Date.now() > Date.parse(job.delivered_at!) + cfg.contest_window_ms) throw new Error('the contest window has closed');
     const { report, evidence_hash } = await verifyJob(job, spec);
     if (report.ok && !force) throw new Error('mechanical verification passed: nothing to contest. Pass force: true to contest anyway.');
+    pendingSteps.set(`${buyer_account}:contest`, { step: 'contested', job_id, detail: { evidence_hash, failed_checks: report.checks.filter((c) => !c.ok).map((c) => c.id) } });
     return { ...(await unsignedFor(buyer_account, 'contest', { job_id, evidence_hash: hexToBytes(evidence_hash) })), submit_with: { tool: 'surety_submit_signed', agent_id: job.buyer_agent_id }, verification_ok: report.ok, failed_checks: report.checks.filter((c) => !c.ok).map((c) => c.id), evidence_hash };
   }));
   return s;
