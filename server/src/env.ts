@@ -31,13 +31,15 @@ export type Deployments = {
   moduleRef: string;
   registry: { index: number | string; subindex: number | string } | string;
   accounts: Record<Role, string>;
-  agents: { buyer_agent_id: number | string; seller_agent_id: number | string };
+  agents: { buyer_agent_id: number | string | null; seller_agent_id: number | string | null };
 };
 
 /** deployments.json is written by the chain lane; absent until the contract is live. */
 export function loadDeployments(): Deployments | null {
   const p = ROOT + 'deployments.json';
-  return existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as Deployments) : null;
+  if (!existsSync(p)) return null;
+  const d = JSON.parse(readFileSync(p, 'utf8')) as Partial<Deployments>;
+  return d.contract && d.accounts ? ({ agents: { buyer_agent_id: null, seller_agent_id: null }, ...d } as Deployments) : null; // partial file: chain lane is mid-deploy
 }
 
 export const roleKey = (r: Role) => need(`SURETY_${r.toUpperCase()}_KEY`);

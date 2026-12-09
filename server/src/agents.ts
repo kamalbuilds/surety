@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { PORT, roleAddress, loadDeployments } from './env.ts';
-import { requireDeployments, signSponsoredUpdate, readRegistryAgent, grpc, txUrl, type Settled } from './chain.ts';
+import { requireDeployments, requireAgents, signSponsoredUpdate, readRegistryAgent, grpc, txUrl, type Settled } from './chain.ts';
 import { makeBrief, currentHeight, specHash, DEFAULT_REQUIRED, type Spec, type Brief } from './brief.ts';
 import { verifyBrief, reportHash, type Report, type Observed } from './verify.ts';
 import { hashOf, hexToBytes } from './canon.ts';
@@ -33,8 +33,7 @@ export async function submitViaSponsor(signed: { json: unknown }): Promise<Settl
 // ---------------------------------------------------------------- seller agent
 
 export async function sellerCard() {
-  const d = requireDeployments();
-  const agentId = Number(d.agents.seller_agent_id);
+  const { d, seller: agentId } = requireAgents();
   const block = await grpc.getBlockInfo();
   const reg = await readRegistryAgent(agentId, block.blockHash);
   const cfg = await getConfig();
@@ -166,8 +165,7 @@ async function observeChain(brief: Brief): Promise<Observed> {
 }
 
 async function buyerRun(opts: RunOptions, run: Run, step: (l: string, d?: unknown) => void) {
-  const d = requireDeployments();
-  const buyerAgent = Number(d.agents.buyer_agent_id);
+  const { d, buyer: buyerAgent } = requireAgents();
   const fault: Fault = opts.scenario === 'bad' ? (opts.fault ?? 'wrong_subject') : null;
 
   const card: any = await (await fetch(`${BASE()}/api/seller/card`)).json();

@@ -11,12 +11,18 @@ export function plain<T>(v: T): unknown {
 
 export const txUrl = (hash: string) => `${EXPLORER}/transaction/${hash}`;
 export const accountUrl = (a: string) => `${EXPLORER}/account/${a}`;
-export const contractUrl = (i: string | number | bigint, s: string | number | bigint = 0) => `${EXPLORER}/contract/${i}/${s}`;
+export const contractUrl = (i: string | number | bigint, s: string | number | bigint = 0) => `${EXPLORER}/instance/${i}/${s}`;
 
 export function requireDeployments() {
   const d = loadDeployments();
   if (!d) throw new Error('deployments.json not found: the escrow contract is not deployed yet');
   return d;
+}
+/** Agent ids from deployments.json; throws until the chain lane has registered both agents. */
+export function requireAgents() {
+  const d = requireDeployments();
+  if (d.agents.buyer_agent_id == null || d.agents.seller_agent_id == null) throw new Error('buyer and seller agents are not registered in the CIS-8004 registry yet (deployments.json agents)');
+  return { buyer: Number(d.agents.buyer_agent_id), seller: Number(d.agents.seller_agent_id), d };
 }
 
 const schemaCache = new Map<string, Promise<{ buffer: ArrayBuffer; contractName: string }>>();
@@ -120,8 +126,8 @@ async function estimateEnergy(sender: sdk.AccountAddress.Type, address: sdk.Cont
 export type SignedUpdate = { json: any; entrypoint: string; sender: string };
 
 /** Builds and sender-signs a sponsored V1 contract update. The sponsor signature slot stays empty. */
-export async function signSponsoredUpdate(role: Role, entrypoint: string, params: unknown, amountMicroCcd = 0n, expirySeconds = 240): Promise<SignedUpdate> {
-  const addr = escrowAddress();
+export async function signSponsoredUpdate(role: Role, entrypoint: string, params: unknown, amountMicroCcd = 0n, expirySeconds = 240, target: sdk.ContractAddress.Type = escrowAddress()): Promise<SignedUpdate> {
+  const addr = target;
   const { buffer, contractName } = await schemaOf(addr.index, addr.subindex);
   const cn = sdk.ContractName.fromString(contractName);
   const ep = sdk.EntrypointName.fromString(entrypoint);

@@ -7,6 +7,7 @@ import { listJobs, getJob, getReputation, getConfig } from './escrow.ts';
 import { jobs, briefs } from './store.ts';
 import { sellerCard, sellerAcceptQuote, sellerTick, validateSpec, arbiterDecide, startRun, runs, type Fault } from './agents.ts';
 import { buildSellerPaywall, QUOTE_ROUTE } from './x402.ts';
+import { canonical, hashOf } from './canon.ts';
 
 const ALLOWED = new Set(['open_job', 'deliver', 'approve', 'contest', 'release', 'refund_undelivered', 'decide']);
 const WEB = ROOT + 'web/dist';
@@ -108,6 +109,20 @@ async function route(req: IncomingMessage, res: ServerResponse) {
     return send(res, 200, {
       job, chain_url: contractUrl(requireDeployments().contract.index, requireDeployments().contract.subindex),
       spec: meta?.spec ?? null, spec_hash: job.spec_hash, brief: meta?.brief ?? null, brief_hash: meta?.brief_hash ?? null,
+      canonical: {
+        rule: 'see server/README.md: sha256 over the UTF-8 bytes of these exact strings',
+        spec: meta?.spec ? canonical(meta.spec) : null,
+        brief: meta?.brief ? canonical(meta.brief) : null,
+        verification: meta?.report ? canonical(meta.report) : null,
+      },
+      hashes: {
+        onchain: { spec_hash: job.spec_hash, delivery_hash: job.delivery_hash, evidence_hash: job.evidence_hash, ruling_hash: job.ruling_hash },
+        recomputed: {
+          spec_hash: meta?.spec ? hashOf(meta.spec) : null, delivery_hash: meta?.brief ? hashOf(meta.brief) : null,
+          evidence_hash: meta?.report ? hashOf(meta.report) : null, ruling_hash: meta?.ruling ? hashOf(meta.ruling) : null,
+        },
+        read_live_from: `escrow contract <${requireDeployments().contract.index},${requireDeployments().contract.subindex}> view_job`,
+      },
       verification: meta?.report ?? null, evidence_hash: job.evidence_hash, ruling: meta?.ruling ?? null, ruling_hash: job.ruling_hash,
       timeline: meta?.timeline ?? [], seller_reputation: await getReputation(job.seller_agent_id), buyer_reputation: await getReputation(job.buyer_agent_id),
     });
