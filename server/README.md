@@ -34,7 +34,7 @@ A client recomputes `sha256(new TextEncoder().encode(canonical.brief))` and comp
 |---|---|
 | `GET /api/health` | block height, contract, sponsor balance |
 | `GET /api/seller/card` | seller agent card, registry entry read live |
-| `POST /api/seller/quote` | spec body; answers HTTP 402 (x402 exact, sponsored CCD fee) then the escrow terms |
+| `POST /api/seller/quote` | spec body; answers HTTP 402 (x402 exact, 0.1 EUDemo PLT quote fee, sponsored) then the escrow terms |
 | `GET /api/seller/briefs/:sha256` | delivered brief by content hash |
 | `POST /api/sponsor` | sponsor service: pays fees for escrow entrypoints signed by the agent accounts |
 | `GET /api/jobs`, `GET /api/jobs/:id` | live from the contract plus timeline with tx hashes and explorer links |
@@ -45,7 +45,7 @@ A client recomputes `sha256(new TextEncoder().encode(canonical.brief))` and comp
 
 ## Payment flow
 
-The quote fee is a real x402 `exact` payment (`@x402/concordium`): the buyer signs a V1 sponsored CCD transfer, the sponsor account adds its signature, pays the fee and submits. The escrow itself is a sponsored `open_job` contract update (the x402 exact scheme settles transfers only), signed by the buyer and submitted through the sponsor service.
+The quote fee is a real x402 `exact` payment (`@x402/concordium`): the buyer signs a V1 sponsored EUDemo (Protocol-Level Token) transfer of 0.1 EUDemo to the seller, the sponsor account adds its signature, pays the network fee and submits. The escrow itself is a sponsored `open_job` contract update (the x402 exact scheme settles transfers only), signed by the buyer and submitted through the sponsor service.
 
 ## Who may spend the sponsor's CCD
 
