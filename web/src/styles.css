@@ -41,6 +41,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)
 .rep dt{font:10px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);min-height:30px}
 .rep dd{margin:4px 0 0;font:700 28px var(--serif);font-variant-numeric:tabular-nums}
 .rep .ok dd{color:var(--ok)}.rep .bad dd{color:var(--bad)}.rep .warn dd{color:var(--warn)}
+.src a{color:var(--wax2);text-underline-offset:3px}
 .src{font:11.5px var(--mono);color:var(--ink2);margin:8px 0 0;word-break:break-all}
 .muted{color:var(--ink2)}.pad{padding:20px}
 .hero{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;padding:8px 0 28px;border-bottom:1px solid var(--rule);margin-bottom:24px}

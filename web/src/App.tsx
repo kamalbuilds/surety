@@ -105,7 +105,7 @@ export function App() {
                     <span className="rid">#{j.job_id}</span>
                     <span className="rwho">agent {j.buyer_agent_id} <i>→</i> {j.seller_agent_id}</span>
                     <span className="ramt">{ccd(j.amount_micro_ccd)}<small> CCD</small></span>
-                    <span className={'chip ' + ph}>{j.status}</span>
+                    <span className={'chip ' + ph}>{j.status.replace(/([a-z])([A-Z])/g, '$1 $2')}</span>
                   </button>
                 </li>
               );
