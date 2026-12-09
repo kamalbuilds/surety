@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError, Health, Job, JobDetail, Phase, Reputation, Report, Run, ccd, fmt, get, phaseOf, post, short } from './api';
 import { Seal } from './Seal';
+import { HashRow, rerun } from './rerun';
 
 const WORDS: Record<Phase, [string, string]> = {
   open: ['Sealed', 'CCD is locked in the contract. Waiting for the seller to deliver.'],
@@ -207,6 +208,7 @@ function JobView({ d, reload }: { d: JobDetail; reload: () => void }) {
       </ol>
 
       {d.verification && <Diff r={d.verification} evidence={d.evidence_hash} />}
+      {(ph === 'contested' || d.verification) && <Rerun d={d} />}
       {ph === 'contested' && <Arbiter id={j.job_id} done={reload} />}
 
       <details className="raw">
@@ -260,6 +262,34 @@ function Arbiter({ id, done }: { id: number; done: () => void }) {
         )}
       </div>
       {err && <ErrorBox title="Decision failed" err={err} />}
+    </section>
+  );
+}
+
+function Rerun({ d }: { d: JobDetail }) {
+  const [rows, setRows] = useState<HashRow[] | null>(null);
+  const [err, setErr] = useErr();
+  useEffect(() => { setRows(null); setErr(null); }, [d.job.job_id]);
+  const go = () => rerun(d).then(setRows).catch(setErr);
+  const bad = rows?.filter((r) => !r.match).length ?? 0;
+  return (
+    <section className="rerun">
+      <h2 className="lbl">Re-run the dispute <span>in this browser, no server trust</span></h2>
+      <p>Hash the spec, brief and verification report with WebCrypto and compare each to the value the contract holds.</p>
+      <button className="btn primary" onClick={go}>Re-run the dispute</button>
+      {err && <ErrorBox title="Recompute failed" err={err} />}
+      {rows && (
+        <>
+          <p className={'verdict ' + (bad ? 'badtxt' : 'oktxt')}>{bad ? bad + ' of ' + rows.length + ' hashes do not match' : 'All ' + rows.length + ' hashes match the chain'}</p>
+          {rows.map((r) => (
+            <div key={r.label} className={'hrow ' + (r.match ? 'pass' : 'fail')}>
+              <span className="cname">{r.match ? 'match' : 'MISMATCH'} · {r.label}<br /><em>{r.what}</em></span>
+              <code>computed {r.computed}</code>
+              <code>{r.claimed ? r.claimed : 'not on chain'}<br /><em>{r.source}</em></code>
+            </div>
+          ))}
+        </>
+      )}
     </section>
   );
 }

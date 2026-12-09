@@ -63,6 +63,12 @@ h1{font:700 64px/1 var(--serif);letter-spacing:-.03em;margin:4px 0 10px}
 .dgrid.pass .cname{color:var(--ok)}.dgrid.fail{background:rgba(155,44,28,.08);border-left:4px solid var(--bad)}
 .dgrid.fail .cname{color:var(--bad);font-weight:600}.dgrid.fail .want{background:rgba(47,107,87,.15)}.dgrid.fail .got{background:rgba(155,44,28,.18);text-decoration:line-through;text-decoration-color:var(--bad)}
 .cname{font:12px var(--mono)}
+.rerun{margin-bottom:32px;border-top:2px solid var(--ink);padding-top:16px}
+.verdict{font:700 22px var(--serif);margin:14px 0 8px}
+.hrow{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:12px;padding:10px 8px;border-bottom:1px solid var(--rule);align-items:start}
+.hrow code{word-break:break-all}.hrow em{font-style:normal;font-size:11px;color:var(--ink2)}
+.hrow.pass .cname{color:var(--ok)}.hrow.fail{background:rgba(155,44,28,.08);border-left:4px solid var(--bad)}.hrow.fail .cname{color:var(--bad);font-weight:600}
+@media(max-width:900px){.hrow{grid-template-columns:1fr}}
 .arb{border:2px solid var(--wax);padding:18px;background:var(--panel)}
 .arbbtn{display:flex;gap:12px;flex-wrap:wrap}
 .raw summary{cursor:pointer;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
