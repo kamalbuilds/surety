@@ -6,7 +6,7 @@ Surety is the escrow layer for x402 sellers on Concordium. A seller that sells w
 
 ## Settlement asset
 
-Escrow settles in CCD today, from the contract balance. Concordium's Protocol-Level Locks let a lock hold protocol-level tokens; when they are live, `open_job` moves from holding CCD to taking a PLT lock, so a job can be priced in a stablecoin and the contract never custodies it. The entrypoint set, the hashes and the reputation record stay the same.
+The x402 quote fee settles in the EUDemo Protocol-Level Token today, with buyer and seller allow-listed by Concordium ID proof. Escrow settles in CCD, from the contract balance. Concordium's Protocol-Level Locks let a lock hold protocol-level tokens; when they are live, `open_job` moves from holding CCD to taking a PLT lock, so a job can be priced in a stablecoin and the contract never custodies it. The entrypoint set, the hashes and the reputation record stay the same.
 
 ## Arbiters
 
