@@ -1,0 +1,2 @@
+The CIS-8004 Agent Registry check (the RegistryAgent / TokenId types and the agentOf read-only call) is adapted from
+HarshAnand1900/accountable-report-inbox, contracts/escrow, MIT License, Copyright (c) 2026 Harsh Anand.

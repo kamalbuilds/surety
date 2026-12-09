@@ -1,0 +1,31 @@
+{
+  "network": "testnet",
+  "contract": {
+    "index": 13367,
+    "subindex": 0
+  },
+  "moduleRef": "004dcfb7d3ccde4afde9c626aa90b297c5f8ab7a83658b2ba39b70500aa00b59",
+  "registry": {
+    "index": 12802,
+    "subindex": 0
+  },
+  "accounts": {
+    "buyer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
+    "seller": "3HNEXJ2eVjWM4j9iqSwiRrEahcSJfvTXm8iie8dzqKAgcFGf3a",
+    "arbiter": "3dKEHwD8W8wgk337GaWvMNSap4HqeTqL9WjaaJ2GNvpwnfbJRw",
+    "sponsor": "41ttyynJ62EFQuNWyuGTqdJxAVMpRVS1LhFXXPKxnJFxvbBKDv"
+  },
+  "agents": {
+    "buyer_agent_id": null,
+    "seller_agent_id": null
+  },
+  "contestWindowMs": 300000,
+  "explorer": {
+    "contract": "https://ccdexplorer.io/testnet/instance/13367/0",
+    "registry": "https://ccdexplorer.io/testnet/instance/12802/0"
+  },
+  "txs": {
+    "deployModule": "8b130df60bdedc21ff259896845b7242300a9896e25935ab9f2a3eeb7146168a",
+    "init": "9ffae7fae275ef327c96986e81260b9050f34a242babced6fbd27a55499d6972"
+  }
+}

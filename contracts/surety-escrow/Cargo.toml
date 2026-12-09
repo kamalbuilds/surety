@@ -1,0 +1,23 @@
+[package]
+name = "surety_escrow"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Surety: escrow for paid agent work between two CIS-8004 registered agents, with delivery anchoring, a contest window and a human arbiter"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Test-only stand-in for the Agent Registry (tests/tests.rs). Never enabled for the deployed module.
+mock-registry = []
+
+[dependencies]
+concordium-std = "11"
+
+[dev-dependencies]
+concordium-smart-contract-testing = "5"
+
+[profile.release]
+codegen-units = 1
+opt-level = "s"
