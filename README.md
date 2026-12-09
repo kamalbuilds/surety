@@ -23,6 +23,12 @@ Registration transactions: [buyer 2163](https://ccdexplorer.io/testnet/transacti
 
 The seller's record is read live, never copied into a doc: [/api/agents/2164/reputation](https://surety-czkn.onrender.com/api/agents/2164/reputation) returns the contract's `view_reputation` and the registry entry at the block it was read.
 
+## The arbiter is a Concordium ID verified human
+
+`decide` is signed only after a Concordium ID Verify and Access V1 proof arrives: the ruler proves age 18 or over under one of five identity providers (0, 1, 3, 4, 5). The proof is bound to the ruling, because the request's ResourceID is the sha256 of the canonical ruling document. The proof then travels inside that document, and the document's hash is the `ruling_hash` the contract stores. The request and an audit record are anchored on chain as `registerData` transactions. Every ruling carries the arbiter's Concordium ID proof, re-verifiable by anyone. The arbiter panel accepts Browser Wallet or the Concordium ID App by QR.
+
+Job 29 on the hosted app shows it end to end: request [7aa4868f41](https://ccdexplorer.io/testnet/transaction/7aa4868f4109756f8d11892b28635458ab277fd4ed294cb8f700f49f13fbba9f), audit record [870fc3a003](https://ccdexplorer.io/testnet/transaction/870fc3a0033e30582887303c109a7c7ce606340b62e0c976df055dbe421badef), `decide` [22b3a33dc8](https://ccdexplorer.io/testnet/transaction/22b3a33dc8c373ea404c7b71467d10bd93e1e1588f62ae2f4bba49844607893c). [/api/jobs/29/ruling-proof](https://surety-czkn.onrender.com/api/jobs/29/ruling-proof) re-checks it live and returns `verified_human: true` with 9 of 9 checks: ruling digest equals the ResourceID, presentation bound to that digest, request anchored on chain, `ruling_hash` equal to the contract's value, zero-knowledge proofs valid against chain state.
+
 ## Live on Concordium testnet
 
 - Escrow contract `<13367,0>`: [ccdexplorer.io/testnet/instance/13367/0](https://ccdexplorer.io/testnet/instance/13367/0)
@@ -38,7 +44,8 @@ No keys needed. Public runs use the automatic arbiter, which applies the mechani
 2. Press **Run a bad delivery**. The seller delivers a brief about the wrong subject. The buyer's mechanical check fails, the buyer contests with the hash of its verification report, the arbiter rules Refund, the buyer is made whole and the seller's `disputes_lost` goes up.
 3. Open the contested job and press **Re-run the dispute**. Your browser connects to a public Concordium testnet node over gRPC-web, calls `view_job` on the escrow contract at the last finalized block, decodes it with the schema embedded in the contract, recomputes the spec, delivery and evidence hashes from the canonical JSON, and compares them to the hashes the contract holds. The server is not in that comparison.
 4. Read the seller's record: [/api/agents/2164/reputation](https://surety-czkn.onrender.com/api/agents/2164/reputation), or `view_reputation` for agent 2164 on the [contract](https://ccdexplorer.io/testnet/instance/13367/0).
-5. Click any transaction in the timeline; each one resolves on ccdexplorer.io.
+5. Open [job 29's ruling proof](https://surety-czkn.onrender.com/api/jobs/29/ruling-proof): the arbiter's Concordium ID proof, checked nine ways against the chain.
+6. Click any transaction in the timeline; each one resolves on ccdexplorer.io.
 
 Drive it from a terminal instead:
 
@@ -86,6 +93,8 @@ PLT rail: the EUDemo Protocol-Level Token is the quote-fee asset. Buyer and sell
 - **Sponsored transactions.** The buyer and seller agents hold no fee CCD. Escrow entrypoints (`open_job`, `deliver`, `approve`, `contest`) are signed by the agent and submitted through the sponsor service, which pays the fee. The e2e log shows `sponsored true` on both `open_job` calls.
 - **CIS-8004 Agent Registry.** The contract queries registry `<12802,0>` on-chain for every job, and the server reads the registry live to build the seller card and the counterparty brief.
 - **Verified by Concordium badge.** Both agent cards carry the badge extension; the registry's badge-check reports `badge_present`, `badge_well_formed`, `owner_matches` and `verification_present` as true for both.
+- **Keeper.** A keeper polls the contract and releases a Delivered job once its contest window lapses, so the seller is paid with nobody watching a clock: [798c73f84c](https://ccdexplorer.io/testnet/transaction/798c73f84cf45be02b0879f755eec346c66916503f67be43af7bda3f61d6cfad).
+- **Concordium ID (Verify and Access V1).** Every arbiter ruling embeds the ruler's proof, bound to the ruling digest and anchored on chain.
 - **Anchored hashes.** `spec_hash`, `delivery_hash`, `evidence_hash` and `ruling_hash` are each `sha256` of a canonical JSON string (rules in [server/README.md](server/README.md)), stored in the job and returned by `GET /api/jobs/:id` next to the exact strings that were hashed.
 
 ## What the seller sells

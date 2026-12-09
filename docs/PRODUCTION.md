@@ -10,7 +10,7 @@ The x402 quote fee settles in the EUDemo Protocol-Level Token today, with buyer 
 
 ## Arbiters
 
-The arbiter today is a single account fixed at init. The production arbiter is a panel of humans, each proven by Concordium ID, drawn per dispute. The contract already records an `evidence_hash` from the buyer and a `ruling_hash` from the arbiter, so a panel ruling is a set of signatures over documents that are already anchored. Concordium ID gives each arbiter one person, one seat, and a revocable credential.
+Each ruling today is signed behind a Concordium ID Verify and Access proof of the ruling human, bound to the ruling digest and anchored on chain. The production arbiter is a panel of such humans, drawn per dispute. The contract already records an `evidence_hash` from the buyer and a `ruling_hash` from the arbiter, so a panel ruling is a set of signatures over documents that are already anchored. Concordium ID gives each arbiter one person, one seat, and a revocable credential.
 
 ## Keeper
 

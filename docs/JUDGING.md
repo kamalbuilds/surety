@@ -5,6 +5,7 @@
 - Every job checks both parties against the registry from inside the contract: `open_job` requires the sender to control the buyer agent id and the payee to control the seller agent id, both Active (`contracts/surety-escrow/src/lib.rs`, `ensure_agent_controlled_by`).
 - Both agents hold the Verified by Concordium badge in their cards: [buyer](https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9W4JZDkbpq8DeaNm2g), [seller](https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9W5Q39n6kfFTQba7G7). Both report `owner_matches` and `hash_matches_on_chain` true.
 - Dispute outcomes change a per-agent-id record in the contract (`view_reputation`). The live value for agent 2164 is at [/api/agents/2164/reputation](https://surety-czkn.onrender.com/api/agents/2164/reputation) and on the contract in the explorer.
+- Every arbiter ruling carries the arbiter's Concordium ID proof (Verify and Access V1, age 18+), bound to the ruling by ResourceID = ruling digest, embedded in the document whose hash is the on-chain `ruling_hash`, re-verifiable by anyone. Job 29: request [7aa4868f4109](https://ccdexplorer.io/testnet/transaction/7aa4868f4109756f8d11892b28635458ab277fd4ed294cb8f700f49f13fbba9f), audit record [870fc3a00333](https://ccdexplorer.io/testnet/transaction/870fc3a0033e30582887303c109a7c7ce606340b62e0c976df055dbe421badef), decide [22b3a33dc8c3](https://ccdexplorer.io/testnet/transaction/22b3a33dc8c373ea404c7b71467d10bd93e1e1588f62ae2f4bba49844607893c); [/api/jobs/29/ruling-proof](https://surety-czkn.onrender.com/api/jobs/29/ruling-proof) returns `verified_human: true`, 9 of 9 checks.
 - Buyer and seller hold the EUDemo Protocol-Level Token after a Concordium ID (Web3ID EU nationality) proof allow-listed them: [e5510eebaa](https://ccdexplorer.io/testnet/transaction/e5510eebaaab18d531265ff563c88bd522eb5f98d65b808773b2c650658f4dc3), [12bc11425e](https://ccdexplorer.io/testnet/transaction/12bc11425e2429d943e7a8a887ff802ac1d4a73605e7a5dc0c6406ba8f27ef9b).
 
 ## Depth of integration with the CIS-8004 Agent Registry
@@ -22,7 +23,7 @@
 
 ## Credible path to production
 
-[docs/PRODUCTION.md](PRODUCTION.md): the quote fee already settles in the EUDemo PLT, escrow moves to PLT through Protocol-Level Locks, an arbiter panel of Concordium-ID-verified humans, a keeper, an audit, a fee on escrowed volume, and x402 sellers in this ecosystem as the first users, with dated milestones.
+[docs/PRODUCTION.md](PRODUCTION.md): the quote fee already settles in the EUDemo PLT, escrow moves to PLT through Protocol-Level Locks, an arbiter panel of Concordium-ID-verified humans (a single verified human rules today, with the proof anchored per ruling), a keeper, an audit, a fee on escrowed volume, and x402 sellers in this ecosystem as the first users, with dated milestones.
 
 ## Clear end-to-end demo
 
