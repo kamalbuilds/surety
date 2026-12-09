@@ -125,25 +125,33 @@ async function estimateEnergy(sender: sdk.AccountAddress.Type, address: sdk.Cont
 
 export type SignedUpdate = { json: any; entrypoint: string; sender: string };
 
-/** Builds and sender-signs a sponsored V1 contract update. The sponsor signature slot stays empty. */
-export async function signSponsoredUpdate(role: Role, entrypoint: string, params: unknown, amountMicroCcd = 0n, expirySeconds = 240, target: sdk.ContractAddress.Type = escrowAddress()): Promise<SignedUpdate> {
+/** Builds an unsigned sponsored V1 contract update (sponsor named, sponsor signature slot empty) for any sender account. */
+export async function buildSponsoredUpdate(senderBase58: string, entrypoint: string, params: unknown, amountMicroCcd = 0n, expirySeconds = 240, target: sdk.ContractAddress.Type = escrowAddress()) {
   const addr = target;
   const { buffer, contractName } = await schemaOf(addr.index, addr.subindex);
   const cn = sdk.ContractName.fromString(contractName);
   const ep = sdk.EntrypointName.fromString(entrypoint);
   const message = sdk.serializeUpdateContractParameters(cn, ep, params, buffer);
-  const sender = addressOf(role);
+  const sender = sdk.AccountAddress.fromBase58(senderBase58);
   const receiveName = sdk.ReceiveName.create(cn, ep);
   const amount = sdk.CcdAmount.fromMicroCcd(amountMicroCcd);
   const energy = await estimateEnergy(sender, addr, receiveName, message, amount);
   const nonce = await grpc.getNextAccountNonce(sender);
-  const signable = sdk.Transaction.updateContract({ amount, address: addr, receiveName, message } as any, energy)
+  return sdk.Transaction.updateContract({ amount, address: addr, receiveName, message } as any, energy)
     .addMetadata({ sender, nonce: nonce.nonce, expiry: sdk.TransactionExpiry.fromEpochSeconds(Math.floor(Date.now() / 1000) + expirySeconds) })
     .addSponsor(addressOf('sponsor'))
     .build();
-  const signed = await sdk.Transaction.sign(signable, signerOf(role));
-  return { json: jsonSafe(sdk.Transaction.toJSON(signed)), entrypoint, sender: sender.address };
 }
+
+/** Builds and sender-signs a sponsored V1 contract update. The sponsor signature slot stays empty. */
+export async function signSponsoredUpdate(role: Role, entrypoint: string, params: unknown, amountMicroCcd = 0n, expirySeconds = 240, target: sdk.ContractAddress.Type = escrowAddress()): Promise<SignedUpdate> {
+  const signable = await buildSponsoredUpdate(addressOf(role).address, entrypoint, params, amountMicroCcd, expirySeconds, target);
+  const signed = await sdk.Transaction.sign(signable, signerOf(role));
+  return { json: jsonSafe(sdk.Transaction.toJSON(signed)), entrypoint, sender: addressOf(role).address };
+}
+
+/** Unsigned transaction as JSON, for an outside signer: sdk.Transaction.signableFromJSON -> sign -> toJSON. */
+export const unsignedJson = (signable: unknown) => jsonSafe(sdk.Transaction.toJSON(signable as any));
 
 export type Settled = { hash: string; url: string; block: string; finalized: boolean; energy: string; events: unknown[] };
 

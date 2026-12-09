@@ -2,18 +2,18 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { PORT, ROOT, loadDeployments, roleAddress, type Role } from './env.ts';
-import { grpc, plain, requireDeployments, sponsorSubmit, schemaOf, escrowAddress, readRegistryAgent, contractUrl, accountUrl, txUrl } from './chain.ts';
+import { grpc, plain, requireDeployments, readRegistryAgent, contractUrl, accountUrl, txUrl } from './chain.ts';
 import { listJobs, getJob, getReputation, getConfig } from './escrow.ts';
 import { jobs, briefs } from './store.ts';
 import { sellerCard, sellerAcceptQuote, sellerTick, validateSpec, arbiterDecide, startRun, runs, type Fault } from './agents.ts';
 import { buildSellerPaywall, QUOTE_ROUTE } from './x402.ts';
 import { canonical, hashOf } from './canon.ts';
-
-const ALLOWED = new Set(['open_job', 'deliver', 'approve', 'contest', 'release', 'refund_undelivered', 'decide']);
+import { HttpError, requireArbiter, admitRun, clientIp } from './guard.ts';
+import { sponsorSigned } from './sponsor.ts';
+import { startKeeper } from './keeper.ts';
+import { handleMcp } from './mcp.ts';
 const WEB = ROOT + 'web/dist';
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.map': 'application/json', '.txt': 'text/plain' };
-
-class HttpError extends Error { status: number; constructor(status: number, msg: string) { super(msg); this.status = status; } }
 
 async function readBody(req: IncomingMessage): Promise<string> {
   const chunks: Buffer[] = [];
@@ -27,24 +27,6 @@ function send(res: ServerResponse, status: number, body: unknown, headers: Recor
   const isStr = typeof body === 'string';
   res.writeHead(status, { 'content-type': isStr ? 'text/plain; charset=utf-8' : 'application/json', 'access-control-allow-origin': '*', 'access-control-expose-headers': 'PAYMENT-REQUIRED, PAYMENT-RESPONSE', ...headers });
   res.end(isStr ? body : JSON.stringify(body, (_k, v) => (typeof v === 'bigint' ? v.toString() : v)));
-}
-
-/** The sponsor pays fees only for the escrow contract's own entrypoints, from the three agent accounts. */
-async function sponsorPolicy(tx: any) {
-  const d = requireDeployments();
-  const { contractName } = await schemaOf(escrowAddress().index, escrowAddress().subindex);
-  if (tx?.version !== 1) throw new HttpError(400, 'only V1 sponsored transactions');
-  const agents = (['buyer', 'seller', 'arbiter'] as Role[]).map((r) => roleAddress(r));
-  if (!agents.includes(tx.header?.sender)) throw new HttpError(403, 'sender is not a Surety agent account');
-  const sponsor = tx.header?.sponsor?.account ?? tx.header?.sponsor?.address;
-  if (sponsor !== roleAddress('sponsor')) throw new HttpError(403, 'transaction does not name the Surety sponsor');
-  const p = tx.payload;
-  if (p?.type !== 'update' && p?.type !== 'updateContract') throw new HttpError(403, 'only contract updates are sponsored');
-  if (String(p.address?.index) !== String(d.contract.index) || String(p.address?.subindex) !== String(d.contract.subindex)) throw new HttpError(403, 'not the Surety escrow contract');
-  const ep = String(p.receiveName ?? '').split('.');
-  if (ep[0] !== contractName || !ALLOWED.has(ep[1])) throw new HttpError(403, `entrypoint ${p.receiveName} is not sponsored`);
-  if (Number(tx.header?.executionEnergyAmount) > 100_000) throw new HttpError(403, 'energy limit too high');
-  if (Number(tx.header?.expiry) > Math.floor(Date.now() / 1000) + 900) throw new HttpError(403, 'expiry too far');
 }
 
 let paywall: Awaited<ReturnType<typeof buildSellerPaywall>> | null = null;
@@ -72,7 +54,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
   const m = req.method ?? 'GET';
   const p = url.pathname;
-  if (m === 'OPTIONS') return send(res, 204, '', { 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type, payment-signature, x-payment' });
+  if (m === 'OPTIONS') return send(res, 204, '', { 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type, authorization, payment-signature, x-payment, mcp-session-id, mcp-protocol-version, accept' });
 
   if (m === 'GET' && p === '/api/health') {
     const d = loadDeployments();
@@ -87,15 +69,15 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   }
   if (m === 'GET' && p === '/api/seller/card') return send(res, 200, await sellerCard());
   if (m === 'POST' && p === '/api/seller/quote') return handleQuote(req, res, url);
+  if (p === '/mcp') return handleMcp(req, res, m, m === 'POST' ? parseJson(await readBody(req)) : undefined);
   let mm: RegExpExecArray | null;
   if (m === 'GET' && (mm = /^\/api\/seller\/briefs\/([0-9a-f]{64})$/.exec(p))) {
     const b = briefs.get(mm[1]);
     return b ? send(res, 200, b) : send(res, 404, { error: 'no brief with that hash' });
   }
   if (m === 'POST' && p === '/api/sponsor') {
-    const { signed } = parseJson(await readBody(req));
-    await sponsorPolicy(signed);
-    try { return send(res, 200, await sponsorSubmit(signed)); } catch (e: any) { throw new HttpError(422, e.message); }
+    const { signed, agent_id } = parseJson(await readBody(req));
+    return send(res, 200, await sponsorSigned(signed, agent_id));
   }
   if (m === 'GET' && p === '/api/jobs') {
     const list = await listJobs();
@@ -128,6 +110,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
     });
   }
   if (m === 'POST' && (mm = /^\/api\/jobs\/(\d+)\/decide$/.exec(p))) {
+    requireArbiter(req);
     const b = parseJson(await readBody(req));
     if (b.outcome !== 'Release' && b.outcome !== 'Refund') throw new HttpError(400, "outcome must be 'Release' or 'Refund'");
     try { return send(res, 200, await arbiterDecide(Number(mm[1]), b.outcome, String(b.note ?? ''), 'manual')); }
@@ -144,7 +127,11 @@ async function route(req: IncomingMessage, res: ServerResponse) {
     if (b.scenario !== 'clean' && b.scenario !== 'bad') throw new HttpError(400, "scenario must be 'clean' or 'bad'");
     if (b.fault !== undefined && b.fault !== 'wrong_subject' && b.fault !== 'stale') throw new HttpError(400, "fault must be 'wrong_subject' or 'stale'");
     requireDeployments();
-    const run = startRun({ scenario: b.scenario, fault: b.fault as Fault, arbiter: b.arbiter === 'manual' ? 'manual' : 'auto', subject_agent_id: b.subject_agent_id, price_micro_ccd: b.price_micro_ccd });
+    if (b.settle !== undefined && b.settle !== 'approve' && b.settle !== 'keeper') throw new HttpError(400, "settle must be 'approve' or 'keeper'");
+    if (b.price_micro_ccd !== undefined && !(typeof b.price_micro_ccd === 'string' && /^[1-9]\d{0,6}$/.test(b.price_micro_ccd) && Number(b.price_micro_ccd) <= 5_000_000)) throw new HttpError(400, 'price_micro_ccd must be a string of at most 5000000');
+    if (b.subject_agent_id !== undefined && !Number.isSafeInteger(b.subject_agent_id)) throw new HttpError(400, 'subject_agent_id must be an integer');
+    admitRun(clientIp(req), [...runs.values()].find((r) => r.status === 'running'));
+    const run = startRun({ settle: b.settle === 'keeper' ? 'keeper' : 'approve', scenario: b.scenario, fault: b.fault as Fault, arbiter: b.arbiter === 'manual' ? 'manual' : 'auto', subject_agent_id: b.subject_agent_id, price_micro_ccd: b.price_micro_ccd });
     if (url.searchParams.get('wait') === '1') {
       while (run.status === 'running') await new Promise((r) => setTimeout(r, 1000));
       return send(res, run.status === 'done' ? 200 : 500, run);
@@ -178,10 +165,11 @@ const server = createServer((req, res) => {
   route(req, res).catch((e: any) => {
     const status = e instanceof HttpError ? e.status : 500;
     if (status === 500) console.error(`${req.method} ${req.url}: ${e.stack ?? e}`);
-    if (!res.headersSent) send(res, status, { error: e.message });
+    if (!res.headersSent) send(res, status, { error: e.message }, e instanceof HttpError ? e.headers : {});
   });
 });
 server.listen(PORT, () => {
   console.log(`surety server on http://127.0.0.1:${PORT} (web/dist ${existsSync(WEB) ? 'served' : 'absent'}, deployments ${loadDeployments() ? 'loaded' : 'absent'})`);
   setInterval(() => { void sellerTick(); }, 6000);
+  startKeeper();
 });

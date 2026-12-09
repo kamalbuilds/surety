@@ -17,10 +17,10 @@ export type Fault = 'wrong_subject' | 'stale' | null;
 /** Scenario injection: which spec_hash the seller agent should deliver badly. Honest by default. */
 export const sellerFaults = new Map<string, Fault>();
 
-function record(jobId: number, e: Omit<TimelineEntry, 'at'> & { at?: string }) {
+export function record(jobId: number, e: Omit<TimelineEntry, 'at'> & { at?: string }) {
   jobs.upsert(jobId, () => { throw new Error(`no meta for job ${jobId}`); }, (j) => { j.timeline.push({ at: new Date().toISOString(), ...e }); });
 }
-const entryFrom = (step: string, actor: string, s: Settled, detail?: unknown) => ({ step, actor, tx: s.hash, url: s.url, block: s.block, detail });
+export const entryFrom = (step: string, actor: string, s: Settled, detail?: unknown) => ({ step, actor, tx: s.hash, url: s.url, block: s.block, detail });
 
 /** Every agent transaction goes to the sponsor service: the agent signs, the sponsor pays the fee. */
 export async function submitViaSponsor(signed: { json: unknown }): Promise<Settled> {
@@ -109,7 +109,7 @@ async function sellerDeliver(job: Job, q: Quote) {
   record(job.job_id, entryFrom('delivered', 'seller', s, { delivery_hash: bh, brief_block: brief.block.height }));
 }
 
-function metaFor(jobId: number, q: Quote, scenario: string | null = null): JobMeta {
+export function metaFor(jobId: number, q: Quote, scenario: string | null = null): JobMeta {
   return {
     job_id: jobId, scenario, spec: q.spec, spec_hash: q.spec_hash, brief: null, brief_hash: null, report: null, evidence_hash: null, ruling: null, ruling_hash: null,
     quote_payment: { tx: q.payment_tx, url: q.payment_url },
@@ -144,7 +144,7 @@ export type RunStep = { at: string; label: string; detail?: unknown };
 export type Run = { run_id: string; scenario: string; status: 'running' | 'done' | 'failed'; started_at: string; finished_at: string | null; steps: RunStep[]; job_id: number | null; result: unknown | null; error: string | null };
 export const runs = new Map<string, Run>();
 
-export type RunOptions = { scenario: 'clean' | 'bad'; subject_agent_id?: number; fault?: Fault; arbiter?: 'auto' | 'manual'; price_micro_ccd?: string };
+export type RunOptions = { settle?: 'approve' | 'keeper'; scenario: 'clean' | 'bad'; subject_agent_id?: number; fault?: Fault; arbiter?: 'auto' | 'manual'; price_micro_ccd?: string };
 
 export function startRun(opts: RunOptions): Run {
   const run: Run = { run_id: randomUUID(), scenario: opts.scenario, status: 'running', started_at: new Date().toISOString(), finished_at: null, steps: [], job_id: null, result: null, error: null };
@@ -157,7 +157,7 @@ export function startRun(opts: RunOptions): Run {
   return run;
 }
 
-async function observeChain(brief: Brief): Promise<Observed> {
+export async function observeChain(brief: Brief): Promise<Observed> {
   const h = sdk.BlockHash.fromHexString(brief.block.hash);
   const agent = await readRegistryAgent(brief.subject_agent_id, h);
   const acct: any = agent ? await grpc.getAccountInfo(sdk.AccountAddress.fromBase58(agent.owner_account), h) : null;
@@ -209,7 +209,10 @@ async function buyerRun(opts: RunOptions, run: Run, step: (l: string, d?: unknow
   jobs.upsert(job.job_id, () => metaFor(job.job_id, q, opts.scenario), (j) => { j.brief = brief; j.brief_hash = delivered.delivery_hash; j.report = report; j.evidence_hash = evidence; });
   step('verified', { ok: report.ok, failed: report.checks.filter((c) => !c.ok).map((c) => c.id), evidence_hash: evidence });
 
-  if (report.ok) {
+  if (report.ok && opts.settle === 'keeper') {
+    // No approve: the keeper releases once the contest window lapses.
+    step('awaiting_keeper_release', { contest_window_ms: (await getConfig()).contest_window_ms, delivered_at: delivered.delivered_at });
+  } else if (report.ok) {
     const s = await submitViaSponsor(await signSponsoredUpdate('buyer', 'approve', job.job_id));
     record(job.job_id, entryFrom('approved', 'buyer', s));
     step('approved', { tx: s.hash, url: s.url });
