@@ -51,7 +51,9 @@ export function buildBuyerClient(role: Role) {
     { accountAddress: sdk.AccountAddress.fromBase58(addr), signer: sdk.buildBasicAccountSigner(roleKey(role)) },
     { grpcUrl: `${GRPC.host}:${GRPC.port}`, useTls: true },
   );
-  return new x402HTTPClient(new x402Client().register('ccd:*', scheme));
+  // Native CCD is not a default asset: allow it explicitly, capped at five quote fees per payment.
+  const client = new x402Client().register('ccd:*', scheme).setSpendControls({ allowedAssets: [{ network: NETWORK, asset: 'CCD', maxAmountPerPayment: String(BigInt(QUOTE_FEE_MICRO_CCD) * 5n) }] });
+  return new x402HTTPClient(client);
 }
 
 /** GET/POST with automatic 402 handling. Returns the final response plus the settled payment, if any. */
