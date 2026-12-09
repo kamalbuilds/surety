@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError, Health, Job, JobDetail, Phase, Reputation, Report, Run, ccd, fmt, get, phaseOf, post, short } from './api';
 import { Seal } from './Seal';
-import { HashRow, rerun } from './rerun';
+import { Rerun as RerunResult, rerun } from './rerun';
 
 const WORDS: Record<Phase, [string, string]> = {
   open: ['Sealed', 'CCD is locked in the contract. Waiting for the seller to deliver.'],
@@ -267,25 +267,28 @@ function Arbiter({ id, done }: { id: number; done: () => void }) {
 }
 
 function Rerun({ d }: { d: JobDetail }) {
-  const [rows, setRows] = useState<HashRow[] | null>(null);
+  const [res, setRes] = useState<RerunResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const rows = res?.rows ?? null;
   const [err, setErr] = useErr();
-  useEffect(() => { setRows(null); setErr(null); }, [d.job.job_id]);
-  const go = () => rerun(d).then(setRows).catch(setErr);
+  useEffect(() => { setRes(null); setErr(null); }, [d.job.job_id]);
+  const go = () => { setBusy(true); setErr(null); rerun(d).then(setRes).catch(setErr).finally(() => setBusy(false)); };
   const bad = rows?.filter((r) => !r.match).length ?? 0;
   return (
     <section className="rerun">
       <h2 className="lbl">Re-run the dispute <span>in this browser, no server trust</span></h2>
-      <p>Hash the spec, brief and verification report with WebCrypto and compare each to the value the contract holds.</p>
-      <button className="btn primary" onClick={go}>Re-run the dispute</button>
+      <p>Hash the spec, brief and verification report with WebCrypto, then compare each to the value read from a Concordium node in this browser. The server's copy is not consulted.</p>
+      <button className="btn primary" disabled={busy} onClick={go}>{busy ? 'Reading the node…' : 'Re-run the dispute'}</button>
       {err && <ErrorBox title="Recompute failed" err={err} />}
-      {rows && (
+      {res && rows && (
         <>
+          <p className="src">read from node {res.chain.node} at block {res.chain.block_height} <code>{res.chain.block_hash}</code>, contract &lt;{res.chain.contract}&gt;, job status {res.chain.job.status}</p>
           <p className={'verdict ' + (bad ? 'badtxt' : 'oktxt')}>{bad ? bad + ' of ' + rows.length + ' hashes do not match' : 'All ' + rows.length + ' hashes match the chain'}</p>
           {rows.map((r) => (
             <div key={r.label} className={'hrow ' + (r.match ? 'pass' : 'fail')}>
               <span className="cname">{r.match ? 'match' : 'MISMATCH'} · {r.label}<br /><em>{r.what}</em></span>
               <code>computed {r.computed}</code>
-              <code>{r.claimed ? r.claimed : 'not on chain'}<br /><em>{r.source}</em></code>
+              <code>{r.claimed ? r.claimed : 'not on chain'}<br /><em>{r.source}</em>{r.relayed !== undefined && r.relayed !== r.claimed && <><br /><strong className="badtxt">server relayed {r.relayed ?? 'nothing'}</strong></>}</code>
             </div>
           ))}
         </>
