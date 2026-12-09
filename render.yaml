@@ -8,6 +8,7 @@ services:
     buildCommand: cd web && npm ci --include=dev && npx vite build && cd ../server && npm ci
     startCommand: cd server && node --experimental-strip-types src/index.ts
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: DATABASE_URL
         fromDatabase:
