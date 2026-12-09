@@ -86,7 +86,7 @@ export function App() {
       </header>
 
       {healthErr && <ErrorBox title="Server unreachable" err={healthErr} />}
-      {health && !health.deployed && <div className="err" role="alert"><strong>Contract not deployed</strong><span className="mono">The server has no deployments.json yet, so there are no jobs to read.</span></div>}
+      {health && !health.deployed && <div className="err" role="alert"><strong>Escrow address missing</strong><span className="mono">Point the server at a deployments.json to load the job board.</span></div>}
       {health?.contract_url && <p className="src">escrow contract <a className="mono" href={health.contract_url} target="_blank" rel="noreferrer">&lt;{health.contract!.index},{health.contract!.subindex}&gt; ↗</a></p>}
       {(run || runErr) && <RunBanner run={run} err={runErr} onDismiss={() => { setRun(null); setRunErr(null); }} />}
       {err && health?.deployed !== false && <ErrorBox title="Job board unavailable" err={err} />}

@@ -86,7 +86,7 @@ A counterparty brief on a Concordium testnet agent: registry entry (owner, statu
 ## Run it locally
 
 ```bash
-git clone <this repo> && cd surety
+git clone https://github.com/kamalbuilds/surety && cd surety
 # repo-root .env (gitignored) holds SURETY_{BUYER,SELLER,ARBITER,SPONSOR}_{ADDRESS,KEY}
 cd web && npm install && npm run build && cd ..
 cd server && npm install && npm test && npm start     # http://127.0.0.1:8787, serves web/dist and /api
