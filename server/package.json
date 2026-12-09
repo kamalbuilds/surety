@@ -7,10 +7,12 @@
     "start": "node --experimental-strip-types src/index.ts",
     "test": "node --experimental-strip-types --test test/guard.test.ts test/canon.test.ts",
     "test:live": "node --experimental-strip-types --test test/verify.live.test.ts test/x402.live.test.ts",
+    "mcp-demo": "node --experimental-strip-types scripts/mcp-client.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {
@@ -18,6 +20,7 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@x402/concordium": "^2.33.0",
     "@x402/core": "^2.33.0",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   }
 }

@@ -219,6 +219,50 @@
    "payment_url": "https://ccdexplorer.io/testnet/transaction/e1881e9ca7fcc6733532771f161d3917c8e0f0a80374cfd4b7920d54091c55f9",
    "payer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
    "job_id": 16
+  },
+  "e3fbf979da220ffe9623f5bd099d94cee784c43d3767147727577cbd8b54feef": {
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892119,
+    "price": "1000"
+   },
+   "spec_hash": "e3fbf979da220ffe9623f5bd099d94cee784c43d3767147727577cbd8b54feef",
+   "deliver_by": "2026-12-09T19:35:22.768Z",
+   "created_at": "2026-12-09T19:15:22.768Z",
+   "payment_tx": "7c791aeb62fd2a68782c6c06d87d6f509a4c097c7acbe67f6f94f3421cb964e3",
+   "payment_url": "https://ccdexplorer.io/testnet/transaction/7c791aeb62fd2a68782c6c06d87d6f509a4c097c7acbe67f6f94f3421cb964e3",
+   "payer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
+   "job_id": 17
+  },
+  "877740cebd4e22eb944fd49696bcc44880472eaa939fdc1c6d3cecb2e5d9a184": {
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892721,
+    "price": "1000000"
+   },
+   "spec_hash": "877740cebd4e22eb944fd49696bcc44880472eaa939fdc1c6d3cecb2e5d9a184",
+   "deliver_by": "2026-12-09T19:55:38.669Z",
+   "created_at": "2026-12-09T19:35:38.669Z",
+   "payment_tx": "bc9304bf23423e273b189723036dfca1534a05102da6944b133f7f258897a8b7",
+   "payment_url": "https://ccdexplorer.io/testnet/transaction/bc9304bf23423e273b189723036dfca1534a05102da6944b133f7f258897a8b7",
+   "payer": "4NXUtP47rNvURMeePFxRbwADR2TFv3BAUiUBsnBd2dtPruyKnW",
+   "job_id": 23
   }
  },
  "briefs": {
@@ -491,6 +535,60 @@
     "age_months": 1
    },
    "generated_at": "2026-12-09T18:45:18.449Z"
+  },
+  "c0cabbfb644082f4f511485c613602819186d1070c7bc94811a435c13e58d876": {
+   "subject_agent_id": 1565,
+   "block": {
+    "height": 51892131,
+    "hash": "9a823c64c865c30fe32c0f9eec35dae05dd8f3e6f3009fdf27ee43d3477f506e",
+    "time": "2026-12-09T19:15:30.361Z"
+   },
+   "registry": "12802,0",
+   "agent": {
+    "token_id": "1d06000000000000",
+    "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "wallet": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "agent_uri": "https://agentcards.site/4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk/b8a6eb6461614e87.json",
+    "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+    "status": "Active",
+    "has_external_reference": true
+   },
+   "account": {
+    "address": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "balance_micro_ccd": "19891163695",
+    "balance_ccd": "19891.163695",
+    "nonce": 20,
+    "credential_created_at": "202611",
+    "age_months": 1
+   },
+   "generated_at": "2026-12-09T19:15:34.580Z"
+  },
+  "733a6c641f316de18f05ff4f32c25d3cd6f1d26d4e5050c5f40f877194c229e3": {
+   "subject_agent_id": 1565,
+   "block": {
+    "height": 51892739,
+    "hash": "92244808c291e8bc32dd63fe82446a4e82ea8218120800fc68e38779242d75ce",
+    "time": "2026-12-09T19:35:46.361Z"
+   },
+   "registry": "12802,0",
+   "agent": {
+    "token_id": "1d06000000000000",
+    "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "wallet": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "agent_uri": "https://agentcards.site/4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk/b8a6eb6461614e87.json",
+    "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+    "status": "Active",
+    "has_external_reference": true
+   },
+   "account": {
+    "address": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+    "balance_micro_ccd": "19891163695",
+    "balance_ccd": "19891.163695",
+    "nonce": 20,
+    "credential_created_at": "202611",
+    "age_months": 1
+   },
+   "generated_at": "2026-12-09T19:35:50.566Z"
   }
  },
  "jobs": {
@@ -2240,6 +2338,338 @@
       "ruling_hash": "5cc5afbc9a2a063e36bbebefd59b3bbf1d5287f1caa18937487aca719b58be58",
       "mode": "manual"
      }
+    }
+   ]
+  },
+  "17": {
+   "job_id": 17,
+   "scenario": "clean",
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892119,
+    "price": "1000"
+   },
+   "spec_hash": "e3fbf979da220ffe9623f5bd099d94cee784c43d3767147727577cbd8b54feef",
+   "brief": {
+    "subject_agent_id": 1565,
+    "block": {
+     "height": 51892131,
+     "hash": "9a823c64c865c30fe32c0f9eec35dae05dd8f3e6f3009fdf27ee43d3477f506e",
+     "time": "2026-12-09T19:15:30.361Z"
+    },
+    "registry": "12802,0",
+    "agent": {
+     "token_id": "1d06000000000000",
+     "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "wallet": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "agent_uri": "https://agentcards.site/4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk/b8a6eb6461614e87.json",
+     "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+     "status": "Active",
+     "has_external_reference": true
+    },
+    "account": {
+     "address": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "balance_micro_ccd": "19891163695",
+     "balance_ccd": "19891.163695",
+     "nonce": 20,
+     "credential_created_at": "202611",
+     "age_months": 1
+    },
+    "generated_at": "2026-12-09T19:15:34.580Z"
+   },
+   "brief_hash": "c0cabbfb644082f4f511485c613602819186d1070c7bc94811a435c13e58d876",
+   "report": {
+    "ok": true,
+    "checks": [
+     {
+      "id": "subject_matches",
+      "ok": true,
+      "expected": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "actual": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "note": "brief must describe the agent the spec names"
+     },
+     {
+      "id": "block_height_fresh",
+      "ok": true,
+      "expected": ">= 51892119",
+      "actual": 51892131,
+      "note": "brief must be read at or after the spec minimum height"
+     },
+     {
+      "id": "required_fields_present",
+      "ok": true,
+      "expected": [
+       "agent.owner",
+       "agent.status",
+       "agent.card_hash",
+       "account.balance_ccd",
+       "account.age_months",
+       "block.height"
+      ],
+      "actual": "all present",
+      "note": "every required field resolves to a value"
+     },
+     {
+      "id": "delivery_hash_matches",
+      "ok": true,
+      "expected": "c0cabbfb644082f4f511485c613602819186d1070c7bc94811a435c13e58d876",
+      "actual": "c0cabbfb644082f4f511485c613602819186d1070c7bc94811a435c13e58d876",
+      "note": "sha256(canonical brief) equals the hash anchored on chain"
+     },
+     {
+      "id": "claims_match_chain",
+      "ok": true,
+      "expected": {
+       "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+       "status": "Active",
+       "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+       "balance_micro_ccd": "19891163695"
+      },
+      "actual": {
+       "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+       "status": "Active",
+       "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+       "balance_micro_ccd": "19891163695"
+      },
+      "note": "owner, status, card hash and balance re-read from the registry and node at the brief block"
+     }
+    ],
+    "spec_hash": "e3fbf979da220ffe9623f5bd099d94cee784c43d3767147727577cbd8b54feef",
+    "brief_hash": "c0cabbfb644082f4f511485c613602819186d1070c7bc94811a435c13e58d876",
+    "delivery_hash_onchain": "c0cabbfb644082f4f511485c613602819186d1070c7bc94811a435c13e58d876"
+   },
+   "evidence_hash": "dc5699741973aaacbda05d81a008a9cd84f713a9abe243bb172dae3e45a14929",
+   "ruling": null,
+   "ruling_hash": null,
+   "quote_payment": {
+    "tx": "7c791aeb62fd2a68782c6c06d87d6f509a4c097c7acbe67f6f94f3421cb964e3",
+    "url": "https://ccdexplorer.io/testnet/transaction/7c791aeb62fd2a68782c6c06d87d6f509a4c097c7acbe67f6f94f3421cb964e3"
+   },
+   "timeline": [
+    {
+     "step": "quote_paid_x402",
+     "actor": "buyer",
+     "tx": "7c791aeb62fd2a68782c6c06d87d6f509a4c097c7acbe67f6f94f3421cb964e3",
+     "url": "https://ccdexplorer.io/testnet/transaction/7c791aeb62fd2a68782c6c06d87d6f509a4c097c7acbe67f6f94f3421cb964e3",
+     "block": null,
+     "at": "2026-12-09T19:15:22.768Z",
+     "detail": {
+      "asset": "EUDemo",
+      "amount": "100000"
+     }
+    },
+    {
+     "at": "2026-12-09T19:15:29.742Z",
+     "step": "job_opened",
+     "actor": "buyer",
+     "tx": "34c088e5b4d45f1d31ad68de67758947922e65dbcc081468bd0296ee6276b8e7",
+     "url": "https://ccdexplorer.io/testnet/transaction/34c088e5b4d45f1d31ad68de67758947922e65dbcc081468bd0296ee6276b8e7",
+     "block": "abfce6f2dc12e784e379b6963cf38ea5644e3aee5f33646b44710afe7af291f6",
+     "detail": {
+      "amount_micro_ccd": "1000",
+      "buyer_agent_id": 2163,
+      "seller_agent_id": 2164
+     }
+    },
+    {
+     "at": "2026-12-09T19:15:41.706Z",
+     "step": "delivered",
+     "actor": "seller",
+     "tx": "1ca3b424ddd693231848da5a9c02d795935a5404e92d63344d35d71fb0931ebc",
+     "url": "https://ccdexplorer.io/testnet/transaction/1ca3b424ddd693231848da5a9c02d795935a5404e92d63344d35d71fb0931ebc",
+     "block": "7865cb4915fffe1143471abdd2f9ded960f25794b9d7aff4e2ed69aa283b9e12",
+     "detail": {
+      "delivery_hash": "c0cabbfb644082f4f511485c613602819186d1070c7bc94811a435c13e58d876",
+      "brief_block": 51892131
+     }
+    },
+    {
+     "at": "2026-12-09T19:15:49.492Z",
+     "step": "approved",
+     "actor": "buyer",
+     "tx": "815745e80688fe45bcffc646c2063cde163fb0f4fc36a2298ec3736acd79ca6b",
+     "url": "https://ccdexplorer.io/testnet/transaction/815745e80688fe45bcffc646c2063cde163fb0f4fc36a2298ec3736acd79ca6b",
+     "block": "2ba334c95c23f2fa6feb6cc4f37e47488228869fdc1fcc8f10ac20222025ba0d"
+    }
+   ]
+  },
+  "23": {
+   "job_id": 23,
+   "scenario": "clean",
+   "spec": {
+    "subject_agent_id": 1565,
+    "required_fields": [
+     "agent.owner",
+     "agent.status",
+     "agent.card_hash",
+     "account.balance_ccd",
+     "account.age_months",
+     "block.height"
+    ],
+    "min_block_height": 51892721,
+    "price": "1000000"
+   },
+   "spec_hash": "877740cebd4e22eb944fd49696bcc44880472eaa939fdc1c6d3cecb2e5d9a184",
+   "brief": {
+    "subject_agent_id": 1565,
+    "block": {
+     "height": 51892739,
+     "hash": "92244808c291e8bc32dd63fe82446a4e82ea8218120800fc68e38779242d75ce",
+     "time": "2026-12-09T19:35:46.361Z"
+    },
+    "registry": "12802,0",
+    "agent": {
+     "token_id": "1d06000000000000",
+     "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "wallet": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "agent_uri": "https://agentcards.site/4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk/b8a6eb6461614e87.json",
+     "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+     "status": "Active",
+     "has_external_reference": true
+    },
+    "account": {
+     "address": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+     "balance_micro_ccd": "19891163695",
+     "balance_ccd": "19891.163695",
+     "nonce": 20,
+     "credential_created_at": "202611",
+     "age_months": 1
+    },
+    "generated_at": "2026-12-09T19:35:50.566Z"
+   },
+   "brief_hash": "733a6c641f316de18f05ff4f32c25d3cd6f1d26d4e5050c5f40f877194c229e3",
+   "report": {
+    "ok": true,
+    "checks": [
+     {
+      "id": "subject_matches",
+      "ok": true,
+      "expected": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "actual": {
+       "subject_agent_id": 1565,
+       "token_id": "1d06000000000000"
+      },
+      "note": "brief must describe the agent the spec names"
+     },
+     {
+      "id": "block_height_fresh",
+      "ok": true,
+      "expected": ">= 51892721",
+      "actual": 51892739,
+      "note": "brief must be read at or after the spec minimum height"
+     },
+     {
+      "id": "required_fields_present",
+      "ok": true,
+      "expected": [
+       "agent.owner",
+       "agent.status",
+       "agent.card_hash",
+       "account.balance_ccd",
+       "account.age_months",
+       "block.height"
+      ],
+      "actual": "all present",
+      "note": "every required field resolves to a value"
+     },
+     {
+      "id": "delivery_hash_matches",
+      "ok": true,
+      "expected": "733a6c641f316de18f05ff4f32c25d3cd6f1d26d4e5050c5f40f877194c229e3",
+      "actual": "733a6c641f316de18f05ff4f32c25d3cd6f1d26d4e5050c5f40f877194c229e3",
+      "note": "sha256(canonical brief) equals the hash anchored on chain"
+     },
+     {
+      "id": "claims_match_chain",
+      "ok": true,
+      "expected": {
+       "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+       "status": "Active",
+       "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+       "balance_micro_ccd": "19891163695"
+      },
+      "actual": {
+       "owner": "4euPK8NZGKNWJrn5XkqwT8WPatB6HZ4y3iLNPsNK9tGSr1kYtk",
+       "status": "Active",
+       "card_hash": "b8a6eb6461614e879938667f59385275e3342736b61d2356bc72a76ac019729d",
+       "balance_micro_ccd": "19891163695"
+      },
+      "note": "owner, status, card hash and balance re-read from the registry and node at the brief block"
+     }
+    ],
+    "spec_hash": "877740cebd4e22eb944fd49696bcc44880472eaa939fdc1c6d3cecb2e5d9a184",
+    "brief_hash": "733a6c641f316de18f05ff4f32c25d3cd6f1d26d4e5050c5f40f877194c229e3",
+    "delivery_hash_onchain": "733a6c641f316de18f05ff4f32c25d3cd6f1d26d4e5050c5f40f877194c229e3"
+   },
+   "evidence_hash": "a7d394a4d1f31d988d2300fb2ead2ad437db79469f72df437abae658fb460a8b",
+   "ruling": null,
+   "ruling_hash": null,
+   "quote_payment": {
+    "tx": "bc9304bf23423e273b189723036dfca1534a05102da6944b133f7f258897a8b7",
+    "url": "https://ccdexplorer.io/testnet/transaction/bc9304bf23423e273b189723036dfca1534a05102da6944b133f7f258897a8b7"
+   },
+   "timeline": [
+    {
+     "step": "quote_paid_x402",
+     "actor": "buyer",
+     "tx": "bc9304bf23423e273b189723036dfca1534a05102da6944b133f7f258897a8b7",
+     "url": "https://ccdexplorer.io/testnet/transaction/bc9304bf23423e273b189723036dfca1534a05102da6944b133f7f258897a8b7",
+     "block": null,
+     "at": "2026-12-09T19:35:38.669Z",
+     "detail": {
+      "asset": "EUDemo",
+      "amount": "100000"
+     }
+    },
+    {
+     "at": "2026-12-09T19:35:50.244Z",
+     "step": "job_opened",
+     "actor": "buyer",
+     "tx": "6d8fa339970f2dcdfb3482c52ae06f7942bdfb9358086c245a86f75ab7e2a727",
+     "url": "https://ccdexplorer.io/testnet/transaction/6d8fa339970f2dcdfb3482c52ae06f7942bdfb9358086c245a86f75ab7e2a727",
+     "block": "1129df1106a3727cf509038bfe1a87a2dc21ffc525fab8375e6aedc9bd122afd",
+     "detail": {
+      "amount_micro_ccd": "1000000",
+      "buyer_agent_id": 2163,
+      "seller_agent_id": 2164
+     }
+    },
+    {
+     "at": "2026-12-09T19:35:57.443Z",
+     "step": "delivered",
+     "actor": "seller",
+     "tx": "b7cfb0d59ce69da8337ea2cee8c896aade9c8f7a2a9fcf67cb6b895351db068a",
+     "url": "https://ccdexplorer.io/testnet/transaction/b7cfb0d59ce69da8337ea2cee8c896aade9c8f7a2a9fcf67cb6b895351db068a",
+     "block": "21d8140097cc7970095e0830109a66ec4a1bb61c04a25d3701b123c92747ce0a",
+     "detail": {
+      "delivery_hash": "733a6c641f316de18f05ff4f32c25d3cd6f1d26d4e5050c5f40f877194c229e3",
+      "brief_block": 51892739
+     }
+    },
+    {
+     "at": "2026-12-09T19:36:09.472Z",
+     "step": "approved",
+     "actor": "buyer",
+     "tx": "a4e1f2bb986466adf3ad6a55a13ea2428947d0bfca79e79021e173b0bff82b25",
+     "url": "https://ccdexplorer.io/testnet/transaction/a4e1f2bb986466adf3ad6a55a13ea2428947d0bfca79e79021e173b0bff82b25",
+     "block": "826fa334c2bad8571e0bf90a108438327278be339d16a2425aa5200e869454ea"
     }
    ]
   }

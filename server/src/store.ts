@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
-import { SERVER_DIR } from './env.ts';
+import pg from 'pg';
+import { SERVER_DIR, env } from './env.ts';
 import type { Spec, Brief } from './brief.ts';
 import type { Report } from './verify.ts';
 
@@ -19,10 +20,25 @@ const SEED = SERVER_DIR + 'seed/state.json';
 const start = existsSync(FILE) ? FILE : existsSync(SEED) ? SEED : null;
 let state: State = start ? JSON.parse(readFileSync(start, 'utf8')) : { quotes: {}, briefs: {}, jobs: {} };
 
+/** DATABASE_URL (Postgres) makes the state survive a host with an ephemeral disk: loaded at boot, written through after every change. */
+const url = env('DATABASE_URL');
+const db = url ? new pg.Pool({ connectionString: url, max: 2, ssl: /\.[a-z0-9-]+\.(com|net)\b/.test(new URL(url).hostname) ? { rejectUnauthorized: false } : false }) : null;
+if (db) {
+  await db.query('create table if not exists surety_state (id int primary key, state jsonb not null)');
+  const row = (await db.query('select state from surety_state where id = 1')).rows[0];
+  if (row) state = row.state as State;
+  else await db.query('insert into surety_state (id, state) values (1, $1)', [JSON.stringify(state)]);
+}
+let dbWrite: Promise<unknown> = Promise.resolve();
+
 function save() {
   mkdirSync(DIR, { recursive: true });
   writeFileSync(FILE + '.tmp', JSON.stringify(state, null, 1));
   renameSync(FILE + '.tmp', FILE);
+  if (db) {
+    const snapshot = JSON.stringify(state);
+    dbWrite = dbWrite.then(() => db.query('update surety_state set state = $1 where id = 1', [snapshot])).catch((e) => console.error('state db write failed:', e.message));
+  }
 }
 
 export const quotes = {

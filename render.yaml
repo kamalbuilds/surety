@@ -9,6 +9,10 @@ services:
     startCommand: cd server && node --experimental-strip-types src/index.ts
     healthCheckPath: /api/health
     envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: surety-db
+          property: connectionString
       - key: NODE_VERSION
         value: 24.22.2
       - key: SURETY_TRUST_PROXY
@@ -31,3 +35,8 @@ services:
         sync: false
       - key: SURETY_ARBITER_TOKEN
         sync: false
+
+databases:
+  - name: surety-db
+    plan: free
+    region: oregon
